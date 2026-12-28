@@ -1,0 +1,137 @@
+name: Verify Public Repo & Published Releases
+
+# Read-only public verification workflow for aaronvstory/SpecterScope-releases.
+# Private source checkouts, macOS Xcode builds, and PATs never run on this public repo;
+# releases are built privately and verified here before and after publication.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Optional release tag to verify (e.g. v1.0.0); leave blank to run repository hygiene checks only"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-release-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'release' }}
+
+jobs:
+  verify-public-hygiene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout public repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Validate verifier syntax and public repository hygiene
+        run: |
+          set -euo pipefail
+          python3 -m py_compile scripts/verify_ios_packages.py
+          python3 scripts/verify_ios_packages.py --check-public-repo .
+
+  verify-release-packages:
+    if: github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.tag != '')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout public verification scripts
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Resolve and validate release tag
+        id: meta
+        env:
+          EVENT_TAG: ${{ github.event.release.tag_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          TAG="${EVENT_TAG:-$INPUT_TAG}"
+          if [[ ! "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "error: expected strict semver tag vX.Y.Z, got '$TAG'" >&2
+            exit 1
+          fi
+          VERSION="${TAG#v}"
+          printf 'tag=%s\n' "$TAG" >> "$GITHUB_OUTPUT"
+          printf 'version=%s\n' "$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Validate release asset allowlist and download artifacts
+        id: download
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          set -euo pipefail
+          DIST_DIR="$RUNNER_TEMP/release-dist"
+          rm -rf "$DIST_DIR"
+          mkdir -p "$DIST_DIR"
+
+          IPA_NAME="SpecterScope-${VERSION}-unsigned.ipa"
+          DEB_NAME="com.specterscope.harness_${VERSION}_iphoneos-arm64e.deb"
+          SUMS_NAME="SHA256SUMS.txt"
+
+          ASSETS="$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | LC_ALL=C sort)"
+          if [ -z "$ASSETS" ]; then
+            echo "error: release $TAG has no attached assets" >&2
+            exit 1
+          fi
+
+          HAS_IPA=0
+          HAS_DEB=0
+          HAS_SUMS=0
+          while IFS= read -r asset; do
+            [ -n "$asset" ] || continue
+            case "$asset" in
+              "$IPA_NAME") HAS_IPA=1 ;;
+              "$DEB_NAME") HAS_DEB=1 ;;
+              "$SUMS_NAME") HAS_SUMS=1 ;;
+              *)
+                echo "error: unexpected asset on release $TAG: $asset" >&2
+                exit 1
+                ;;
+            esac
+          done <<< "$ASSETS"
+
+          if [ "$HAS_IPA" -ne 1 ] || [ "$HAS_SUMS" -ne 1 ]; then
+            echo "error: release $TAG must attach $IPA_NAME and $SUMS_NAME" >&2
+            exit 1
+          fi
+
+          DL_ARGS=(--repo "$GITHUB_REPOSITORY" --dir "$DIST_DIR" --pattern "$IPA_NAME" --pattern "$SUMS_NAME")
+          if [ "$HAS_DEB" -eq 1 ]; then
+            DL_ARGS+=(--pattern "$DEB_NAME")
+            printf 'ipa_only=false\n' >> "$GITHUB_OUTPUT"
+          else
+            printf 'ipa_only=true\n' >> "$GITHUB_OUTPUT"
+          fi
+          gh release download "$TAG" "${DL_ARGS[@]}"
+
+      - name: Verify IPA, RootHide deb, checksums, and zero PII
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+          IPA_ONLY: ${{ steps.download.outputs.ipa_only }}
+        run: |
+          set -euo pipefail
+          ARGS=(--dist "$RUNNER_TEMP/release-dist" --version "$VERSION")
+          if [ "$IPA_ONLY" = "true" ]; then
+            ARGS+=(--ipa-only)
+          fi
+          python3 scripts/verify_ios_packages.py "${ARGS[@]}"
+
+      - name: Clean temporary release artifacts
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/release-dist"

@@ -73,14 +73,33 @@ python3 -m integrity toggles --json
 
 ### iOS app
 
-Release packages are built from the private source repository on macOS Xcode runners and published here under [GitHub Releases](https://github.com/aaronvstory/SpecterScope-releases/releases):
+Release packages are built in the private source repository on macOS Xcode runners (never on public runners) and published here under [GitHub Releases](https://github.com/aaronvstory/SpecterScope-releases/releases):
 
-- **Unsigned IPA (`SpecterScope-<version>-unsigned.ipa`):** Install via TrollStore, AltStore, or SideStore on iOS 16+.
-- **Jailbroken RootHide (`.deb`):** Published to the SpecterCam Sileo feed (`https://spectercam-repo.vercel.app`) once staged alongside the repository package index.
+- **Unsigned IPA (`SpecterScope-<version>-unsigned.ipa`):** Install via TrollStore (permanent local install on supported iOS versions), AltStore, SideStore, Sideloadly, or re-sign with your own Apple Developer certificate on iOS 16+.
+- **Jailbroken RootHide (`.deb`):** `com.specterscope.harness_<version>_iphoneos-arm64e.deb` (RootHide jbroot-relative `./Applications/CaptureIntegrity.app` layout, ad-hoc signed with `uicache` hooks), distributed via the SpecterCam Sileo feed (`https://spectercam-repo.vercel.app`) once staged alongside the repository package index. No userspace reboot is required because SpecterScope uses public Apple APIs only with zero tweak injection.
+- **Exported reports on-device:** Saved captures and local HTML reports live in `Documents/CaptureIntegrity` and are accessible directly in the iOS Files app ("On My iPhone -> SpecterScope") or via AirDrop/Share.
+
+### Verifying release artifacts
+
+Every release includes `SHA256SUMS.txt`. Verify downloaded packages locally before installing:
+
+```bash
+# Quick checksum check
+shasum -a 256 -c SHA256SUMS.txt
+
+# Full offline structural, Mach-O, plist, layout, and PII audit
+python3 scripts/verify_ios_packages.py --dist ./release-assets --version 1.0.0
+# Add --ipa-only when verifying an IPA-only GitHub Release
+```
 
 ### Offline Python engine
 
 Requires Python 3.9+, `numpy`, and `Pillow` (plus `pytest` for running the test suite).
+
+## Public repository boundary
+
+- Private Swift/Python source, packaging scripts, Xcode build logs, and repository PATs remain strictly inside the private source repository and never enter `SpecterScope-releases`.
+- Only two automation/verification paths are allowlisted here: `.github/workflows/verify-release.yml` (read-only `contents: read`, zero secrets) and `scripts/verify_ios_packages.py` (standalone stdlib verifier). Any other `.github/` workflow or source/build file is rejected by repository hygiene checks and release publication gates.
 
 ## Privacy and scope
 
