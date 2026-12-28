@@ -34,8 +34,9 @@ import zipfile
 
 BUNDLE_ID = "com.specterscope.harness"
 DISPLAY_NAME = "SpecterScope"
-APP_NAME = "CaptureIntegrity.app"
-EXECUTABLE = "CaptureIntegrity"
+APP_NAME = "SpecterScope.app"
+EXECUTABLE = "SpecterScope"
+LEGACY_APP_NAME = "CaptureIntegrity.app"
 ARCH = "iphoneos-arm64e"
 
 MH_MAGIC_64 = 0xFEEDFACF
@@ -191,6 +192,7 @@ def check_info_plist(raw: bytes, version: str, label: str) -> dict:
     expected = {
         "CFBundleIdentifier": BUNDLE_ID,
         "CFBundleDisplayName": DISPLAY_NAME,
+        "CFBundleName": DISPLAY_NAME,
         "CFBundleExecutable": EXECUTABLE,
         "CFBundleShortVersionString": version,
         "CFBundlePackageType": "APPL",
@@ -474,6 +476,8 @@ def verify_deb(deb_path: Path, version: str, pii_terms: list[str]) -> None:
             fail(f"deb tar entry has path traversal: {entry}")
         if entry in ("./var", "./var/") or entry.startswith("./var/jb"):
             fail(f"deb contains forbidden rootless /var/jb prefix in RootHide iphoneos-arm64e package: {entry}")
+        if LEGACY_APP_NAME in entry:
+            fail(f"deb contains forbidden legacy bundle path: {entry}")
         if entry not in allowed_roots and not entry.startswith(app_prefix):
             fail(f"deb contains unexpected path outside ./Applications/{APP_NAME}/: {entry}")
         if entry == f"./Applications/{APP_NAME}/{EXECUTABLE}":
@@ -495,8 +499,18 @@ def verify_deb(deb_path: Path, version: str, pii_terms: list[str]) -> None:
             if not os.access(sp, os.X_OK):
                 fail(f"deb DEBIAN/{script_name} is not executable")
             text = sp.read_text(encoding="utf-8")
-            if "uicache" not in text or f"/Applications/{APP_NAME}" not in text:
-                fail(f"deb DEBIAN/{script_name} missing RootHide uicache registration for /Applications/{APP_NAME}")
+            active_lines = "\n".join(
+                line for line in text.splitlines() if line.strip() and not line.lstrip().startswith("#")
+            )
+            if "uicache" not in active_lines:
+                fail(f"deb DEBIAN/{script_name} missing uicache invocation")
+            for required_target in (f"/Applications/{APP_NAME}", f"/var/jb/Applications/{APP_NAME}"):
+                if required_target not in active_lines:
+                    fail(f"deb DEBIAN/{script_name} missing uicache target {required_target}")
+            if LEGACY_APP_NAME in active_lines or "CaptureIntegrity" in active_lines:
+                fail(f"deb DEBIAN/{script_name} must not target legacy {LEGACY_APP_NAME}")
+            if re.search(r"\brm\b", active_lines):
+                fail(f"deb DEBIAN/{script_name} must not invoke rm")
             scan_bytes_for_pii(text.encode("utf-8"), f"deb:DEBIAN/{script_name}", pii_terms)
             syntax = subprocess.run(["sh", "-n", str(sp)], capture_output=True, text=True)
             if syntax.returncode != 0:
@@ -608,10 +622,14 @@ def verify_public_repo(repo_root: Path, pii_terms: list[str]) -> None:
         if rel in ALLOWED_PUBLIC_GITHUB_FILES:
             if not re.search(r"^\s*contents:\s*read\b", text, flags=re.M):
                 findings.append(f"{rel}: public workflow must declare read-only 'contents: read' permissions")
-            if re.search(r"\bcontents:\s*write\b|\bwrite-all\b", text):
+            if re.search(
+                r"(?m)^\s*(?:contents|packages|actions|id-token|deployments|security-events|issues|pull-requests|checks|statuses)\s*:\s*write\b|^\s*permissions\s*:\s*write-all\b",
+                text,
+                flags=re.I,
+            ):
                 findings.append(f"{rel}: public workflow must not request write permissions")
-            if re.search(r"\$\{\{\s*secrets\.|SPECTERSCOPE_SOURCE_TOKEN", text):
-                findings.append(f"{rel}: public workflow must not access repository secrets or private-source PATs")
+            if re.search(r"\$\{\{\s*secrets\.|SPECTERSCOPE_SOURCE_TOKEN|aaronvstory/SpecterScope(?:\.git\b|/)", text, flags=re.I):
+                findings.append(f"{rel}: public workflow must not access repository secrets or private source repository")
 
         if suffix == ".svg":
             try:

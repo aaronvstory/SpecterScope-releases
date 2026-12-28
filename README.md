@@ -40,17 +40,17 @@ Release packages are built in the private source repository on macOS Xcode runne
 
 ### Jailbroken iOS 16+ via Sileo (RootHide `arm64e`, once staged)
 
-Package ID: `com.specterscope.harness` (Section: `Utilities`, `Depends: firmware (>= 16.0)`). Distributed as an ad-hoc signed RootHide `.deb` (`com.specterscope.harness_<version>_iphoneos-arm64e.deb`) using the jbroot-relative `./Applications/CaptureIntegrity.app` layout on the RootHide/jailbroken prefix (unsigned `.deb` packages are rejected by release verification):
+Package ID: `com.specterscope.harness` (Section: `Utilities`, `Depends: firmware (>= 16.0)`). Distributed as an ad-hoc signed RootHide `.deb` (`com.specterscope.harness_<version>_iphoneos-arm64e.deb`) using the jbroot-relative `./Applications/SpecterScope.app` layout (`CFBundleExecutable=SpecterScope`, `CFBundleIdentifier=com.specterscope.harness`) on the RootHide/jailbroken prefix (unsigned `.deb` packages are rejected by release verification):
 
 1. Open Sileo on your iPhone and add the repository `https://spectercam-repo.vercel.app` (or tap **Add to Sileo** on the repo landing page).
 2. Refresh sources, search for **SpecterScope** (`com.specterscope.harness`), and tap **Get** -> **Confirm**.
-3. The package unpacks `./Applications/CaptureIntegrity.app` onto the RootHide/jailbroken prefix and registers `/Applications/CaptureIntegrity.app` via `uicache` hooks (`postinst`/`prerm`/`postrm`, with rootless fallback). No userspace reboot is required because SpecterScope uses public Apple APIs only with zero tweak injection.
+3. The package unpacks `./Applications/SpecterScope.app` onto the RootHide/jailbroken prefix and registers `/Applications/SpecterScope.app` and `/var/jb/Applications/SpecterScope.app` via `uicache` hooks (`postinst`/`prerm`/`postrm`). No userspace reboot is required because SpecterScope uses public Apple APIs only with zero tweak injection.
 4. Open **SpecterScope**, allow Camera and Motion access when prompted, confirm modes under **Registered modes** default ON with verified readback, and start a capture. Exported captures and local HTML reports live in `Documents/CaptureIntegrity` (accessible in the iOS Files app under **On My iPhone -> SpecterScope** or via Share/AirDrop).
 5. Remove cleanly from Sileo at any time (`prerm`/`postrm` unregister the app icon via `uicache`).
 
 ### Unsigned IPA (iOS 16+ via TrollStore, AltStore, or SideStore)
 
-Every GitHub Release attaches `SpecterScope-<version>-unsigned.ipa` (strictly unsigned, no `_CodeSignature` or `LC_CODE_SIGNATURE`) and `SHA256SUMS.txt`, and may optionally include the ad-hoc signed RootHide `com.specterscope.harness_<version>_iphoneos-arm64e.deb`:
+Every GitHub Release attaches `SpecterScope-<version>-unsigned.ipa` (`Payload/SpecterScope.app`, `CFBundleExecutable=SpecterScope`, `CFBundleIdentifier=com.specterscope.harness`, strictly unsigned with no `_CodeSignature` or `LC_CODE_SIGNATURE`) and `SHA256SUMS.txt`, and may optionally include the ad-hoc signed RootHide `com.specterscope.harness_<version>_iphoneos-arm64e.deb`:
 
 1. Download `SpecterScope-<version>-unsigned.ipa` and `SHA256SUMS.txt`.
 2. Verify checksums and run the full offline structural, Mach-O, plist, layout, and PII audit before installing:
