@@ -73,10 +73,17 @@ python3 -m integrity toggles --json
 
 ### iOS app
 
-Release packages are built from the private source repository on macOS Xcode runners and published here under [GitHub Releases](https://github.com/aaronvstory/SpecterScope-releases/releases):
+Installable iOS 16+ packages (`arm64`) are verified with `scripts/verify_ios_packages.py` and published here under [GitHub Releases](https://github.com/aaronvstory/SpecterScope-releases/releases):
 
-- **Unsigned IPA (`SpecterScope-<version>-unsigned.ipa`):** Install via TrollStore, AltStore, or SideStore on iOS 16+.
-- **Jailbroken RootHide (`.deb`):** Published to the SpecterCam Sileo feed (`https://spectercam-repo.vercel.app`) once staged alongside the repository package index.
+- **Unsigned IPA (`SpecterScope-<version>-unsigned.ipa`):** Install via TrollStore (permanent, no re-sign needed), AltStore, SideStore, Sideloadly, or re-sign with your own Apple Developer certificate.
+- **Jailbroken RootHide (`.deb`):** `com.specterscope.harness_<version>_iphoneos-arm64e.deb` (RootHide `./Applications/` layout, ad-hoc signed with `uicache` hooks), distributed via the SpecterCam Sileo feed (`https://spectercam-repo.vercel.app`) once staged.
+- **Exported reports on-device:** Saved captures and HTML reports live in `Documents/CaptureIntegrity` and are accessible directly in the iOS Files app ("On My iPhone -> SpecterScope") or via AirDrop/Share.
+
+### Verifying release artifacts
+
+```bash
+python3 scripts/verify_ios_packages.py --dist ./release-assets --version 1.0.0
+```
 
 ### Offline Python engine
 

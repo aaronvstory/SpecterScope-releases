@@ -1,0 +1,175 @@
+name: Build Release from Private Source
+
+# Manual-only Xcode build workflow running on this public distribution repo's free macOS runners.
+# Private source is checked out ephemerally in $RUNNER_TEMP via a fine-grained read-only PAT,
+# compiler logs stay off public stdout, and the temporary source checkout is wiped unconditionally
+# before uploading only the verified unsigned .ipa, RootHide .deb, and SHA256SUMS.txt.
+on:
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: "Exact commit SHA or branch in aaronvstory/SpecterScope (pin a full SHA for releases)"
+        required: true
+        default: "main"
+      version:
+        description: "Release marketing version (semver, e.g. 1.0.0)"
+        required: true
+        default: "1.0.0"
+      build_number:
+        description: "Numeric CFBundleVersion build number"
+        required: true
+        default: "1"
+      publish_release:
+        description: "Create or update GitHub Release v<version> with the verified packages"
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  build-packages:
+    runs-on: macos-15
+    steps:
+      - name: Checkout public verifier
+        uses: actions/checkout@v4
+
+      - name: Validate inputs and private-source secret
+        env:
+          SOURCE_TOKEN: ${{ secrets.SPECTERSCOPE_SOURCE_TOKEN }}
+          SOURCE_REF: ${{ inputs.source_ref }}
+          VERSION: ${{ inputs.version }}
+          BUILD_NUMBER: ${{ inputs.build_number }}
+        run: |
+          set -euo pipefail
+          if [ -z "$SOURCE_TOKEN" ]; then
+            echo "error: repository secret SPECTERSCOPE_SOURCE_TOKEN (fine-grained read-only Contents PAT for aaronvstory/SpecterScope) is not configured." >&2
+            echo "Configure it with: gh secret set SPECTERSCOPE_SOURCE_TOKEN -R aaronvstory/SpecterScope-releases" >&2
+            exit 1
+          fi
+          if [[ ! "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "error: version must be semver X.Y.Z, got '$VERSION'" >&2
+            exit 1
+          fi
+          if [[ ! "$BUILD_NUMBER" =~ ^[1-9][0-9]*$ ]]; then
+            echo "error: build_number must be a positive integer, got '$BUILD_NUMBER'" >&2
+            exit 1
+          fi
+          if [[ ! "$SOURCE_REF" =~ ^[A-Za-z0-9._/-]+$ ]]; then
+            echo "error: invalid source_ref characters" >&2
+            exit 1
+          fi
+
+      - name: Set up Python and dpkg
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet --upgrade pip pytest numpy pillow
+          if ! command -v dpkg-deb >/dev/null 2>&1; then
+            brew install --quiet dpkg
+          fi
+
+      - name: Ephemeral private checkout, test, and Xcode package build
+        id: build
+        env:
+          SOURCE_TOKEN: ${{ secrets.SPECTERSCOPE_SOURCE_TOKEN }}
+          SOURCE_REF: ${{ inputs.source_ref }}
+          VERSION: ${{ inputs.version }}
+          BUILD_NUMBER: ${{ inputs.build_number }}
+        run: |
+          set -euo pipefail
+          SRC_DIR="$RUNNER_TEMP/private-src"
+          OUT_DIR="$RUNNER_TEMP/dist"
+          LOG_FILE="$RUNNER_TEMP/private-build.log"
+          trap 'rm -rf "$SRC_DIR" "$LOG_FILE"' EXIT
+          rm -rf "$SRC_DIR" "$OUT_DIR" "$LOG_FILE"
+          mkdir -p "$OUT_DIR"
+
+          AUTH_B64="$(printf 'x-access-token:%s' "$SOURCE_TOKEN" | base64 | tr -d '\n')"
+          echo "::add-mask::$AUTH_B64"
+
+          echo "Cloning verified private source into ephemeral runner temp..."
+          git -c "http.extraheader=AUTHORIZATION: basic ${AUTH_B64}" \
+            clone --quiet --no-checkout https://github.com/aaronvstory/SpecterScope.git "$SRC_DIR" \
+            >"$LOG_FILE" 2>&1
+          git -C "$SRC_DIR" -c "http.extraheader=AUTHORIZATION: basic ${AUTH_B64}" \
+            fetch --quiet origin "$SOURCE_REF" >>"$LOG_FILE" 2>&1
+          git -C "$SRC_DIR" checkout --quiet FETCH_HEAD >>"$LOG_FILE" 2>&1
+          RESOLVED_SHA="$(git -C "$SRC_DIR" rev-parse HEAD)"
+          echo "source_sha=$RESOLVED_SHA" >> "$GITHUB_OUTPUT"
+          echo "Checked out private source SHA: ${RESOLVED_SHA:0:12}"
+
+          run_quiet() {
+            local label="$1"
+            shift
+            if "$@" >>"$LOG_FILE" 2>&1; then
+              echo "PASS: $label"
+            else
+              local rc=$?
+              echo "FAIL: $label (exit $rc; raw compiler/test output suppressed on public runner to protect private source)" >&2
+              exit "$rc"
+            fi
+          }
+
+          run_quiet "python engine pytest" bash -c "cd '$SRC_DIR/engine' && python3 -m pytest -q"
+          run_quiet "ios static contract audit" python3 "$SRC_DIR/ios/scripts/audit_ios_contract.py"
+          run_quiet "macOS Swift contract smoke" bash "$SRC_DIR/ios/scripts/run_macos_swift_checks.sh"
+          run_quiet "Xcode iOS build & package" bash "$SRC_DIR/packaging/build_ios_packages.sh" \
+            --engine xcode \
+            --version "$VERSION" \
+            --build-number "$BUILD_NUMBER" \
+            --out-dir "$OUT_DIR" \
+            --skip-verify
+
+      - name: Verify built packages with public verifier
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          python3 scripts/verify_ios_packages.py \
+            --dist "$RUNNER_TEMP/dist" \
+            --version "$VERSION"
+          cat "$RUNNER_TEMP/dist/SHA256SUMS.txt"
+
+      - name: Wipe ephemeral private source and build logs
+        if: always()
+        run: |
+          rm -rf "$RUNNER_TEMP/private-src" "$RUNNER_TEMP/private-build.log"
+
+      - name: Upload verified release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: specterscope-packages-${{ inputs.version }}
+          path: |
+            ${{ runner.temp }}/dist/SpecterScope-${{ inputs.version }}-unsigned.ipa
+            ${{ runner.temp }}/dist/com.specterscope.harness_${{ inputs.version }}_iphoneos-arm64e.deb
+            ${{ runner.temp }}/dist/SHA256SUMS.txt
+          if-no-files-found: error
+
+      - name: Publish GitHub Release (optional)
+        if: inputs.publish_release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          SOURCE_SHA: ${{ steps.build.outputs.source_sha }}
+        run: |
+          set -euo pipefail
+          TAG="v${VERSION}"
+          NOTES="SpecterScope ${VERSION} (source ${SOURCE_SHA:0:12}).
+
+          Installable iOS 16+ packages:
+          - \`SpecterScope-${VERSION}-unsigned.ipa\` (TrollStore, AltStore, SideStore, or Apple Developer signing)
+          - \`com.specterscope.harness_${VERSION}_iphoneos-arm64e.deb\` (Dopamine RootHide Sileo)
+          - \`SHA256SUMS.txt\`"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber \
+              "$RUNNER_TEMP/dist/SpecterScope-${VERSION}-unsigned.ipa" \
+              "$RUNNER_TEMP/dist/com.specterscope.harness_${VERSION}_iphoneos-arm64e.deb" \
+              "$RUNNER_TEMP/dist/SHA256SUMS.txt"
+          else
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
+              --title "SpecterScope ${VERSION}" \
+              --notes "$NOTES" \
+              "$RUNNER_TEMP/dist/SpecterScope-${VERSION}-unsigned.ipa" \
+              "$RUNNER_TEMP/dist/com.specterscope.harness_${VERSION}_iphoneos-arm64e.deb" \
+              "$RUNNER_TEMP/dist/SHA256SUMS.txt"
+          fi
