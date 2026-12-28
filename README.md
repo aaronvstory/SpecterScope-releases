@@ -38,24 +38,26 @@ All files under `samples/` are generated from a scrubbed synthetic fixture (zero
 
 ### Jailbroken iOS 16+ via Sileo (RootHide `arm64e`, once staged)
 
-Package ID: `com.specterscope.harness` (Section: `Utilities`). Available on the SpecterCam Sileo feed once staged alongside the repository index:
+Package ID: `com.specterscope.harness` (Section: `Utilities`, `Depends: firmware (>= 16.0)`). Distributed as an ad-hoc signed RootHide `.deb` (`com.specterscope.harness_<version>_iphoneos-arm64e.deb`) using the jbroot-relative `./Applications/CaptureIntegrity.app` layout on the RootHide/jailbroken prefix (unsigned `.deb` packages are rejected by release verification):
 
 1. Open Sileo on your iPhone and add the repository `https://spectercam-repo.vercel.app` (or tap **Add to Sileo** on the repo landing page).
 2. Refresh sources, search for **SpecterScope** (`com.specterscope.harness`), and tap **Get** -> **Confirm**.
-3. The package registers `/var/jb/Applications/CaptureIntegrity.app` automatically via `uicache`. No userspace reboot is required (SpecterScope is a pure public-API app with no tweak injection).
-4. Open **SpecterScope**, allow Camera and Motion access when prompted, confirm modes under **Registered modes** default ON with verified readback, and start a capture.
-5. Remove cleanly from Sileo at any time (post-remove unregisters the app icon via `uicache`).
+3. The package unpacks `./Applications/CaptureIntegrity.app` onto the RootHide/jailbroken prefix and registers `/Applications/CaptureIntegrity.app` via `uicache` hooks (`postinst`/`prerm`/`postrm`, with rootless fallback). No userspace reboot is required because SpecterScope uses public Apple APIs only with zero tweak injection.
+4. Open **SpecterScope**, allow Camera and Motion access when prompted, confirm modes under **Registered modes** default ON with verified readback, and start a capture. Exported captures and local HTML reports live in `Documents/CaptureIntegrity` (accessible in the iOS Files app under **On My iPhone -> SpecterScope** or via Share/AirDrop).
+5. Remove cleanly from Sileo at any time (`prerm`/`postrm` unregister the app icon via `uicache`).
 
 ### Unsigned IPA (iOS 16+ via TrollStore, AltStore, or SideStore)
 
-Release artifacts publish under [GitHub Releases](https://github.com/aaronvstory/SpecterScope-releases/releases):
+Release artifacts publish under [GitHub Releases](https://github.com/aaronvstory/SpecterScope-releases/releases). Every GitHub Release attaches `SpecterScope-<version>-unsigned.ipa` (strictly unsigned, no `_CodeSignature` or `LC_CODE_SIGNATURE`) and `SHA256SUMS.txt`, and may optionally include the ad-hoc signed RootHide `com.specterscope.harness_<version>_iphoneos-arm64e.deb`:
 
 1. Download `SpecterScope-<version>-unsigned.ipa` and `SHA256SUMS.txt`.
-2. Verify the download checksum:
+2. Verify checksums (and full offline package/layout/PII verification when the verifier script is present):
    ```bash
    shasum -a 256 -c SHA256SUMS.txt
+   python3 scripts/verify_ios_packages.py --dist ./release-assets --version <version> --ipa-only
    ```
-3. Install the unsigned `.ipa` using TrollStore (permanent local install on supported iOS versions), AltStore, or SideStore.
+   (Omit `--ipa-only` when verifying a release directory that includes both the unsigned `.ipa` and the ad-hoc signed RootHide `.deb`.)
+3. Install the unsigned `.ipa` using TrollStore (permanent local install on supported iOS versions), AltStore, SideStore, Sideloadly, or re-sign with your own Apple Developer certificate.
 
 ### Offline Python verification CLI
 
@@ -91,9 +93,10 @@ python3 -m integrity list-checks --family CAM --json
 python3 -m integrity toggles --json
 ```
 
-## Privacy and scope
+## Privacy and public repository boundary
 
-- This repository distributes documentation, scrubbed sample outputs, visual assets, and signed-off release packages only. Source code stays in a separate private repository.
+- This repository distributes documentation, scrubbed sample outputs, visual assets, and signed-off release packages only. Private Swift/Python source, packaging scripts, Xcode build logs, and PATs remain strictly inside the private source repository.
+- Only two public verification paths are allowlisted here: `.github/workflows/verify-release.yml` (read-only `contents: read`, zero secrets) and `scripts/verify_ios_packages.py` (standalone stdlib verifier). Workflows such as `build-from-private-source.yml` and all other `.github/` or source/build files are rejected by repository hygiene checks.
 - All camera, IMU, touch, and evaluation data stays strictly on-device or in local offline directories.
 - No telemetry, no cloud accounts, and no network APIs (`URLSession`, `NWConnection`, and `WKWebView` are disallowed and verified by static audit).
 - AI exports (`--ai-json` and `--md`) automatically strip base64 image payloads and redact document PII fields (dates of birth, AAMVA names/IDs, raw barcode strings).

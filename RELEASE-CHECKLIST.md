@@ -2,13 +2,19 @@
 
 Verify every item below before tagging a release on `SpecterScope-releases` or promoting a package to the Sileo feed.
 
-## 1. Public boundary and privacy checks
+## 1. Public repository boundary and privacy checks
 
-- [ ] Confirm zero private source or build files exist in `SpecterScope-releases` (no `.py`, `.swift`, `.sh`, `.pbxproj`, `engine/`, `ios/`, `handover/`, `packaging/`, `.github/`, or `.env`).
+- [ ] Confirm only the exact two allowlisted public verifier paths exist outside docs, assets, and scrubbed samples:
+  - `.github/workflows/verify-release.yml` (read-only `contents: read`, zero repository secrets or private-source PATs; explicitly no `build-from-private-source.yml`).
+  - `scripts/verify_ios_packages.py` (standalone stdlib package and public-repo verifier).
+- [ ] Confirm zero private source, build, or config files exist anywhere else in `SpecterScope-releases` (no other `.github/` workflows, no other `.py`, no `.swift`, `.sh`, `.pbxproj`, `engine/`, `ios/`, `handover/`, `packaging/`, `.env`, or symlinks).
 - [ ] Confirm zero OS usernames, local home paths, device UDIDs, private IPv4 addresses, credentials, or real face/document captures appear anywhere in docs, assets, or samples.
-- [ ] Confirm PNG assets contain zero text/EXIF metadata chunks (`tEXt`, `iTXt`, `zTXt`, `eXIf`) and all SVGs parse cleanly as strict XML.
-- [ ] Confirm sample HTML reports enforce zero-JS CSP (`default-src 'none'`) and contain zero `<script>` tags.
-- [ ] Confirm sample AI digests contain zero base64 image blobs and redact document PII fields.
+- [ ] Confirm PNG assets contain zero text/EXIF metadata chunks (`tEXt`, `iTXt`, `zTXt`, `eXIf`), all SVGs parse cleanly as strict XML, and all relative Markdown links resolve to existing files inside the repo.
+- [ ] Confirm sample HTML reports enforce zero-JS CSP (`default-src 'none'`) and contain zero `<script>` tags, and sample AI digests contain zero base64 image blobs and redact document PII fields.
+- [ ] Run the public hygiene gate and confirm exit `0`:
+  ```bash
+  python3 scripts/verify_ios_packages.py --check-public-repo .
+  ```
 
 ## 2. Schema and CLI verification
 
@@ -21,14 +27,20 @@ Verify every item below before tagging a release on `SpecterScope-releases` or p
 - [ ] Verify CLI exit codes (`0`/`1`/`2`) across `check`, `compare`, `summarize`, `list-modes`, `list-checks`, `toggles`, and `validate`.
 - [ ] Verify mode toggles (`doc_selfie`, `selfie_only`) default ON with atomic readback verification.
 
-## 3. Release artifacts and checksums
+## 3. Release artifacts, signing policy, and checksums
 
-- [ ] Attach `SpecterScope-<version>-unsigned.ipa` and `SHA256SUMS.txt` to the GitHub Release tag `v<version>`.
-- [ ] Verify `shasum -a 256 -c SHA256SUMS.txt` passes on downloaded assets.
+- [ ] **Unsigned IPA (required on every GitHub Release):** attach `SpecterScope-<version>-unsigned.ipa` (strictly unsigned: no `_CodeSignature` and no `LC_CODE_SIGNATURE`) and `SHA256SUMS.txt` on strict semver tag `v<version>`.
+- [ ] **RootHide `.deb` release policy (never unsigned):** `com.specterscope.harness_<version>_iphoneos-arm64e.deb` MUST be ad-hoc signed (`flags=0x2(adhoc)` + `LC_CODE_SIGNATURE`); unsigned `.deb` packages are rejected and never released. The `.deb` must use the jbroot-relative `./Applications/CaptureIntegrity.app` layout on the RootHide/jailbroken prefix (no `./var/jb` prefix inside the `.deb`), `root/root` tar ownership, `Depends: firmware (>= 16.0)`, and executable `postinst`/`prerm`/`postrm` `uicache` scripts. Attach the `.deb` on GitHub Releases only when bundled alongside the unsigned `.ipa` (otherwise publish IPA-only on GitHub Releases and verify with `--ipa-only`) and distribute `.deb` packages via the SpecterCam Sileo feed once staged.
+- [ ] Run full offline package verification and checksum validation:
+  ```bash
+  shasum -a 256 -c SHA256SUMS.txt
+  python3 scripts/verify_ios_packages.py --dist ./release-assets --version <version>
+  # Add --ipa-only when verifying an IPA-only GitHub Release (forbids .deb in dist and SHA256SUMS.txt)
+  ```
 - [ ] Confirm `CHANGELOG.md` and `README.md` reflect the exact release version and schema versions.
 
 ## 4. Sileo feed verification (RootHide `arm64e`, once staged)
 
 - [ ] Verify `com.specterscope.harness` appears in `https://spectercam-repo.vercel.app/Packages` with matching SHA-256 and valid `Release` checksums.
 - [ ] Verify depiction (`depictions/com.specterscope.harness.json`) and icon (`icons/com.specterscope.harness.png`) load cleanly.
-- [ ] Smoke-test install, Home Screen icon registration (`uicache`), capture export, and uninstall on an iOS 16+ RootHide test device.
+- [ ] Smoke-test Sileo install, Home Screen icon registration (`uicache` on `/Applications/CaptureIntegrity.app` inside RootHide jbroot), capture export (`Documents/CaptureIntegrity`), and uninstall on an iOS 16+ RootHide test device.
