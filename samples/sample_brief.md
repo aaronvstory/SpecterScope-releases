@@ -3,7 +3,7 @@
 - **Verdict:** `FAILED` (P0_BLOCKER, risk `100/100`, assurance `partial`)
 - **Session:** `sample-session-0001` | **Flow:** `DOCS_SELFIE` | **Suite:** `doc_selfie`
 - **Schema:** report `v2.0.0` / capture `v1.0.0`
-- **Checks:** `78` pass · `0` warn · `10` fail · `0` error · `66` skip (`91/157` evaluated)
+- **Checks:** `78` pass · `0` warn · `10` fail · `3` shadow · `0` error · `66` skip (`91/157` evaluated)
 
 ## Section Counts
 
@@ -607,6 +607,7 @@
     "evaluated": 91,
     "failed": 10,
     "passed": 78,
+    "shadow_failed": 3,
     "skipped": 66,
     "warned": 0
   },

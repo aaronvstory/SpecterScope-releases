@@ -24,6 +24,7 @@
     --pass-fg: #5eead4; --pass-bg: #0d2420; --pass-bd: #1b5248; --pass-bar: #22c55e;
     --fail-fg: #fca5a5; --fail-bg: #2a1216; --fail-bd: #6b252f; --fail-bar: #ef4444;
     --warn-fg: #fde047; --warn-bg: #281f0b; --warn-bd: #664c14; --warn-bar: #f59e0b;
+    --shadow-bar: #d97706;
     --skip-fg: #cbd5e1; --skip-bg: #1a1e28; --skip-bd: #343b4d; --skip-bar: #4f596e;
   }
   * { box-sizing: border-box; }
@@ -122,7 +123,8 @@
     color: var(--text-sec); font-size: 0.82rem; margin-top: 8px;
     display: flex; flex-wrap: wrap; gap: 6px 14px; min-width: 0;
   }
-  .meta-line > span { display: inline-flex; align-items: center; gap: 5px; min-width: 0; overflow-wrap: anywhere; }
+  .meta-line > span { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 5px; min-width: 0; max-width: 100%; }
+  .meta-line code { overflow-wrap: break-word; word-break: normal; }
   h2 {
     font-size: 1.08rem; font-weight: 700; letter-spacing: -0.015em;
     margin: 0 0 12px; padding-bottom: 8px;
@@ -170,6 +172,7 @@
   }
   .dist-seg-pass { background: var(--pass-bar); }
   .dist-seg-warn { background: var(--warn-bar); }
+  .dist-seg-shadow { background: var(--shadow-bar); }
   .dist-seg-fail { background: var(--fail-bar); }
   .dist-seg-skip { background: var(--skip-bar); }
   .dist-legend {
@@ -182,6 +185,9 @@
     overflow: hidden; background: var(--surface-elev); gap: 1px;
   }
   .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; }
+  @media (min-width: 1120px) {
+    .table-wrap { overflow: visible; }
+  }
   table {
     width: 100%; border-collapse: separate; border-spacing: 0;
     font-size: 0.84rem; font-variant-numeric: tabular-nums;
@@ -304,7 +310,8 @@
     box-shadow: 0 16px 36px rgba(0, 0, 0, 0.72);
     font-size: 0.8rem; font-weight: 400; line-height: 1.45; text-align: start; white-space: normal;
   }
-  .tip-card-right { left: 50%; transform: translateX(-50%); width: 276px; }
+  .tip-card-right { left: 0; transform: none; width: 276px; max-width: min(276px, 82vw); }
+  tbody tr:not(:first-child):nth-last-child(-n+2) .tip-card { top: auto; bottom: calc(100% + 8px); }
   .info-wrap:hover .tip-card, .info-wrap:focus .tip-card, .info-wrap:focus-within .tip-card { display: block; }
   .tip-head { font-weight: 700; font-size: 0.83rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-bottom: 8px; }
   .tip-sec { margin-top: 7px; }
@@ -334,6 +341,9 @@
     .metrics-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (max-width: 680px) {
+    html { scroll-padding-block-start: 16px; }
+    section { scroll-margin-block-start: 16px; }
+    .topbar { position: static; }
     .container { padding: 14px 12px 0; max-width: 100%; }
     .summary-top { padding: 14px; }
     .dist-block { padding: 10px 14px 12px; }
@@ -356,11 +366,26 @@
       --pass-fg: #065f46; --pass-bg: #ecfdf5; --pass-bd: #6ee7b7;
       --fail-fg: #991b1b; --fail-bg: #fef2f2; --fail-bd: #fca5a5;
       --warn-fg: #854d0e; --warn-bg: #fefce8; --warn-bd: #fde047;
+      --shadow-bar: #b45309;
       --skip-fg: #334155; --skip-bg: #f1f5f9; --skip-bd: #cbd5e1;
     }
-    .topbar, .skip-link { display: none; }
-    body { padding: 0; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .topbar, .skip-link, .info-wrap { display: none !important; }
+    body { padding: 0; font-size: 8.5pt; }
     .container { max-width: none; padding: 0; }
+    section { margin-top: 18px; }
+    .summary-band, figure.thumb, tr { break-inside: avoid; page-break-inside: avoid; }
+    .title-block { flex: 1 1 380px; }
+    h2, h3 { break-after: avoid; page-break-after: avoid; }
+    .metrics-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .table-wrap { overflow: visible; }
+    table { width: 100%; font-size: 7.5pt; table-layout: auto; }
+    th, td { padding: 4px 5px; }
+    .chk-col, .detail-col, .ev-col { min-width: 0; max-width: none; width: auto; }
+    .code-col { white-space: nowrap; }
+    .ev-chip { font-size: 6.5pt; padding: 1px 4px; }
+    .mini-bar { width: 64px; }
+    pre.ai-code { max-height: none; white-space: pre-wrap; overflow-wrap: anywhere; }
   }
 </style>
 </head>
@@ -401,9 +426,9 @@
     <div class="metrics-strip">
       <div class="metric-item"><div class="metric-lbl">Verdict Shift</div><div class="metric-val">FAILED &rarr; FAILED</div></div>
       <div class="metric-item"><div class="metric-lbl">Risk Delta</div><div class="metric-val"><span class='delta-neu'>+0</span></div><div class="metric-sub">100 &rarr; 100</div></div>
-      <div class="metric-item"><div class="metric-lbl">Regressions</div><div class="metric-val" style="color:var(--fail-fg)">0</div></div>
-      <div class="metric-item"><div class="metric-lbl">Improvements</div><div class="metric-val" style="color:var(--pass-fg)">0</div></div>
-      <div class="metric-item"><div class="metric-lbl">Coverage Drops</div><div class="metric-val" style="color:var(--warn-fg)">0</div></div>
+      <div class="metric-item"><div class="metric-lbl">Regressions</div><div class="metric-val">0</div></div>
+      <div class="metric-item"><div class="metric-lbl">Improvements</div><div class="metric-val">0</div></div>
+      <div class="metric-item"><div class="metric-lbl">Coverage Drops</div><div class="metric-val">0</div></div>
       <div class="metric-item"><div class="metric-lbl">Failed Delta</div><div class="metric-val"><span class='delta-neu'>+0</span></div></div>
     </div>
   </header>
@@ -411,7 +436,7 @@
   <section id="section-deltas">
     <h2>Per-Section Deltas</h2>
     <div class="table-wrap"><table>
-      <thead><tr><th>Section</th><th>sample_capture</th><th>sample_capture</th><th>Before Counts</th><th>After Counts</th><th class="num">Pass Delta</th><th class="num">Fail Delta</th></tr></thead>
+      <thead><tr><th scope="col">Section</th><th scope="col">sample_capture</th><th scope="col">sample_capture</th><th scope="col">Before Counts</th><th scope="col">After Counts</th><th scope="col" class="num">Pass Delta</th><th scope="col" class="num">Fail Delta</th></tr></thead>
       <tbody><tr><td><strong>APP</strong> &middot; App &amp; Environment</td><td class='status-col'><span class='badge badge-fail'><svg class='st-ico' width='11' height='11' viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M4.2 4.2L11.8 11.8M11.8 4.2L4.2 11.8' stroke='currentColor' stroke-width='2.2' stroke-linecap='square'/></svg><span>FAIL</span></span></td><td class='status-col'><span class='badge badge-fail'><svg class='st-ico' width='11' height='11' viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M4.2 4.2L11.8 11.8M11.8 4.2L4.2 11.8' stroke='currentColor' stroke-width='2.2' stroke-linecap='square'/></svg><span>FAIL</span></span></td><td>12P / 0W / 1F / 14S</td><td>12P / 0W / 1F / 14S</td><td class='num'><span class='delta-neu'>+0</span></td><td class='num'><span class='delta-neu'>+0</span></td></tr><tr><td><strong>CAM</strong> &middot; Camera &amp; Streams</td><td class='status-col'><span class='badge badge-fail'><svg class='st-ico' width='11' height='11' viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M4.2 4.2L11.8 11.8M11.8 4.2L4.2 11.8' stroke='currentColor' stroke-width='2.2' stroke-linecap='square'/></svg><span>FAIL</span></span></td><td class='status-col'><span class='badge badge-fail'><svg class='st-ico' width='11' height='11' viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M4.2 4.2L11.8 11.8M11.8 4.2L4.2 11.8' stroke='currentColor' stroke-width='2.2' stroke-linecap='square'/></svg><span>FAIL</span></span></td><td>30P / 0W / 8F / 11S</td><td>30P / 0W / 8F / 11S</td><td class='num'><span class='delta-neu'>+0</span></td><td class='num'><span class='delta-neu'>+0</span></td></tr><tr><td><strong>DOC</strong> &middot; Document Capture</td><td class='status-col'><span class='badge badge-pass'><svg class='st-ico' width='11' height='11' viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M3.2 8.4L6.5 11.7L12.8 4.8' stroke='currentColor' stroke-width='2.2' stroke-linecap='square'/></svg><span>PASS</span></span></td><td class='status-col'><span class='badge badge-pass'><svg class='st-ico' width='11' height='11' viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M3.2 8.4L6.5 11.7L12.8 4.8' stroke='currentColor' stroke-width='2.2' stroke-linecap='square'/></svg><span>PASS</span></span></td><td>18P / 0W / 0F / 13S</td><td>18P / 0W / 0F / 13S</td><td class='num'><span class='delta-neu'>+0</span></td><td class='num'><span class='delta-neu'>+0</span></td></tr><tr><td><strong>FACE</strong> &middot; Face &amp; Motion</td><td class='status-col'><span class='badge badge-fail'><svg class='st-ico' width='11' height='11' viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M4.2 4.2L11.8 11.8M11.8 4.2L4.2 11.8' stroke='currentColor' stroke-width='2.2' stroke-linecap='square'/></svg><span>FAIL</span></span></td><td class='status-col'><span class='badge badge-fail'><svg class='st-ico' width='11' height='11' viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M4.2 4.2L11.8 11.8M11.8 4.2L4.2 11.8' stroke='currentColor' stroke-width='2.2' stroke-linecap='square'/></svg><span>FAIL</span></span></td><td>17P / 0W / 4F / 21S</td><td>17P / 0W / 4F / 21S</td><td class='num'><span class='delta-neu'>+0</span></td><td class='num'><span class='delta-neu'>+0</span></td></tr><tr><td><strong>INFO</strong> &middot; Informational</td><td class='status-col'><span class='badge badge-pass'><svg class='st-ico' width='11' height='11' viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M3.2 8.4L6.5 11.7L12.8 4.8' stroke='currentColor' stroke-width='2.2' stroke-linecap='square'/></svg><span>PASS</span></span></td><td class='status-col'><span class='badge badge-pass'><svg class='st-ico' width='11' height='11' viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M3.2 8.4L6.5 11.7L12.8 4.8' stroke='currentColor' stroke-width='2.2' stroke-linecap='square'/></svg><span>PASS</span></span></td><td>1P / 0W / 0F / 2S</td><td>1P / 0W / 0F / 2S</td><td class='num'><span class='delta-neu'>+0</span></td><td class='num'><span class='delta-neu'>+0</span></td></tr><tr><td><strong>NFC</strong> &middot; NFC Chip</td><td class='status-col'><span class='badge badge-skip'><svg class='st-ico' width='11' height='11' viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M3.5 8H12.5' stroke='currentColor' stroke-width='2.2' stroke-linecap='square'/></svg><span>SKIP</span></span></td><td class='status-col'><span class='badge badge-skip'><svg class='st-ico' width='11' height='11' viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M3.5 8H12.5' stroke='currentColor' stroke-width='2.2' stroke-linecap='square'/></svg><span>SKIP</span></span></td><td>0P / 0W / 0F / 5S</td><td>0P / 0W / 0F / 5S</td><td class='num'><span class='delta-neu'>+0</span></td><td class='num'><span class='delta-neu'>+0</span></td></tr></tbody>
     </table></div>
   </section>
@@ -431,7 +456,7 @@
     <p class='muted'>No evaluated checks lost signal coverage.</p>
   </section>
 
-  <section id='telemetry-diff'><h2>Telemetry Deltas</h2><div class='table-wrap'><table><thead><tr><th>Metric</th><th class='num'>Before</th><th class='num'>After</th><th class='num'>Delta</th></tr></thead><tbody><tr><td class='code-col'><code>median_analysis_fps</code></td><td class='num'>21.09</td><td class='num'>21.09</td><td class='num'><span class='delta-neu'>+0.00</span></td></tr><tr><td class='code-col'><code>drop_rate_pct</code></td><td class='num'>0.0</td><td class='num'>0.0</td><td class='num'><span class='delta-neu'>+0.00</span></td></tr><tr><td class='code-col'><code>median_sharpness_p75</code></td><td class='num'>55.0</td><td class='num'>55.0</td><td class='num'><span class='delta-neu'>+0.00</span></td></tr><tr><td class='code-col'><code>median_luma_mean</code></td><td class='num'>110.36</td><td class='num'>110.36</td><td class='num'><span class='delta-neu'>+0.00</span></td></tr><tr><td class='code-col'><code>total_frames</code></td><td class='num'>1371</td><td class='num'>1371</td><td class='num'><span class='delta-neu'>+0</span></td></tr><tr><td class='code-col'><code>total_drops</code></td><td class='num'>0</td><td class='num'>0</td><td class='num'><span class='delta-neu'>+0</span></td></tr><tr><td class='code-col'><code>imu_total_samples</code></td><td class='num'>15</td><td class='num'>15</td><td class='num'><span class='delta-neu'>+0</span></td></tr></tbody></table></div></section>
+  <section id='telemetry-diff'><h2>Telemetry Deltas</h2><div class='table-wrap'><table><thead><tr><th scope='col'>Metric</th><th scope='col' class='num'>Before</th><th scope='col' class='num'>After</th><th scope='col' class='num'>Delta</th></tr></thead><tbody><tr><td class='code-col'><code>median_analysis_fps</code></td><td class='num'>21.09</td><td class='num'>21.09</td><td class='num'><span class='delta-neu'>+0.00</span></td></tr><tr><td class='code-col'><code>drop_rate_pct</code></td><td class='num'>0.0</td><td class='num'>0.0</td><td class='num'><span class='delta-neu'>+0.00</span></td></tr><tr><td class='code-col'><code>median_sharpness_p75</code></td><td class='num'>55.0</td><td class='num'>55.0</td><td class='num'><span class='delta-neu'>+0.00</span></td></tr><tr><td class='code-col'><code>median_luma_mean</code></td><td class='num'>110.36</td><td class='num'>110.36</td><td class='num'><span class='delta-neu'>+0.00</span></td></tr><tr><td class='code-col'><code>total_frames</code></td><td class='num'>1371</td><td class='num'>1371</td><td class='num'><span class='delta-neu'>+0</span></td></tr><tr><td class='code-col'><code>total_drops</code></td><td class='num'>0</td><td class='num'>0</td><td class='num'><span class='delta-neu'>+0</span></td></tr><tr><td class='code-col'><code>imu_total_samples</code></td><td class='num'>15</td><td class='num'>15</td><td class='num'><span class='delta-neu'>+0</span></td></tr></tbody></table></div></section>
 
   <section id="all-changes">
     <h2>All Status Changes (0)</h2>

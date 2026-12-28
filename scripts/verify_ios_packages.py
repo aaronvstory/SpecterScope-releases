@@ -57,7 +57,8 @@ LC_UUID = 0x1B
 LC_LOAD_WEAK_DYLIB = 0x80000018
 LC_RPATH = 0x8000001C
 LC_CODE_SIGNATURE = 0x1D
-LC_VERSION_MIN_IPHONEOS = 0x24
+LC_VERSION_MIN_MACOSX = 0x24
+LC_VERSION_MIN_IPHONEOS = 0x25
 LC_ENCRYPTION_INFO_64 = 0x2C
 LC_BUILD_VERSION = 0x32
 PLATFORM_IOS = 2
@@ -275,7 +276,7 @@ def parse_macho(data: bytes) -> dict:
                 fail("truncated LC_CODE_SIGNATURE command")
             dataoff, datasize = struct.unpack_from("<II", data, offset + 8)
             codesig_range = (dataoff, datasize)
-        elif cmd == LC_VERSION_MIN_IPHONEOS:
+        elif cmd in (LC_VERSION_MIN_MACOSX, LC_VERSION_MIN_IPHONEOS):
             has_deprecated_version_min = True
         elif cmd == LC_ENCRYPTION_INFO_64:
             if cmdsize < 20:
