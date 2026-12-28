@@ -23,8 +23,9 @@ import zipfile
 
 BUNDLE_ID = "com.specterscope.harness"
 DISPLAY_NAME = "SpecterScope"
-APP_NAME = "CaptureIntegrity.app"
-EXECUTABLE = "CaptureIntegrity"
+APP_NAME = "SpecterScope.app"
+EXECUTABLE = "SpecterScope"
+LEGACY_APP_NAME = "CaptureIntegrity.app"
 ARCH = "iphoneos-arm64e"
 
 MH_MAGIC_64 = 0xFEEDFACF
@@ -142,6 +143,7 @@ def check_info_plist(raw: bytes, version: str, label: str) -> dict:
     expected = {
         "CFBundleIdentifier": BUNDLE_ID,
         "CFBundleDisplayName": DISPLAY_NAME,
+        "CFBundleName": DISPLAY_NAME,
         "CFBundleExecutable": EXECUTABLE,
         "CFBundleShortVersionString": version,
         "CFBundlePackageType": "APPL",
@@ -320,6 +322,8 @@ def verify_deb(deb_path: Path, version: str, pii_terms: list[str]) -> None:
             fail(f"deb tar entry has non-root owner '{owner}' on {entry} (build-host PII risk)")
         if entry.startswith("./var/jb/"):
             fail(f"deb contains forbidden rootless /var/jb prefix in RootHide iphoneos-arm64e package: {entry}")
+        if LEGACY_APP_NAME in entry:
+            fail(f"deb contains forbidden legacy bundle path: {entry}")
         if entry == f"./Applications/{APP_NAME}/{EXECUTABLE}":
             saw_app_exe = True
     if not saw_app_exe:
@@ -339,8 +343,18 @@ def verify_deb(deb_path: Path, version: str, pii_terms: list[str]) -> None:
             if not os.access(sp, os.X_OK):
                 fail(f"deb DEBIAN/{script_name} is not executable")
             text = sp.read_text(encoding="utf-8")
-            if "uicache" not in text or f"/Applications/{APP_NAME}" not in text:
-                fail(f"deb DEBIAN/{script_name} missing RootHide uicache registration for /Applications/{APP_NAME}")
+            active_lines = "\n".join(
+                line for line in text.splitlines() if line.strip() and not line.lstrip().startswith("#")
+            )
+            if "uicache" not in active_lines:
+                fail(f"deb DEBIAN/{script_name} missing uicache invocation")
+            for required_target in (f"/Applications/{APP_NAME}", f"/var/jb/Applications/{APP_NAME}"):
+                if required_target not in active_lines:
+                    fail(f"deb DEBIAN/{script_name} missing uicache target {required_target}")
+            if LEGACY_APP_NAME in active_lines or "CaptureIntegrity" in active_lines:
+                fail(f"deb DEBIAN/{script_name} must not target legacy {LEGACY_APP_NAME}")
+            if re.search(r"\brm\b", active_lines):
+                fail(f"deb DEBIAN/{script_name} must not invoke rm")
             scan_bytes_for_pii(text.encode("utf-8"), f"deb:DEBIAN/{script_name}", pii_terms)
 
         app_dir = data_dir / "Applications" / APP_NAME

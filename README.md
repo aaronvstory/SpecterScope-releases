@@ -75,8 +75,8 @@ python3 -m integrity toggles --json
 
 Installable iOS 16+ packages (`arm64`) are verified with `scripts/verify_ios_packages.py` and published here under [GitHub Releases](https://github.com/aaronvstory/SpecterScope-releases/releases):
 
-- **Unsigned IPA (`SpecterScope-<version>-unsigned.ipa`):** Install via TrollStore (permanent, no re-sign needed), AltStore, SideStore, Sideloadly, or re-sign with your own Apple Developer certificate.
-- **Jailbroken RootHide (`.deb`):** `com.specterscope.harness_<version>_iphoneos-arm64e.deb` (RootHide `./Applications/` layout, ad-hoc signed with `uicache` hooks), distributed via the SpecterCam Sileo feed (`https://spectercam-repo.vercel.app`) once staged.
+- **Unsigned IPA (`SpecterScope-<version>-unsigned.ipa`):** `Payload/SpecterScope.app` (`CFBundleExecutable=SpecterScope`, `CFBundleIdentifier=com.specterscope.harness`). Install via TrollStore (permanent, no re-sign needed), AltStore, SideStore, Sideloadly, or re-sign with your own Apple Developer certificate.
+- **Jailbroken RootHide (`.deb`):** `com.specterscope.harness_<version>_iphoneos-arm64e.deb` (RootHide `./Applications/SpecterScope.app` layout, ad-hoc signed with `uicache` hooks targeting `/Applications/SpecterScope.app` and `/var/jb/Applications/SpecterScope.app`), distributed via the SpecterCam Sileo feed (`https://spectercam-repo.vercel.app`) once staged.
 - **Exported reports on-device:** Saved captures and HTML reports live in `Documents/CaptureIntegrity` and are accessible directly in the iOS Files app ("On My iPhone -> SpecterScope") or via AirDrop/Share.
 
 ### Verifying release artifacts
