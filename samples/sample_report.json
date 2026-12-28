@@ -1,0 +1,4242 @@
+{
+  "schema_version": "2.0.0",
+  "report_type": "report",
+  "harness": {
+    "name": "SpecterScope",
+    "report_schema_version": "2.0.0",
+    "capture_schema_version": "1.1.0",
+    "baseline_checks": 157,
+    "registered_modes": [
+      "doc_selfie",
+      "selfie_only"
+    ]
+  },
+  "suite": {
+    "name": "doc_selfie",
+    "selected_modes": [
+      "doc_selfie"
+    ]
+  },
+  "summary": {
+    "verdict": "FAILED",
+    "result_code": "SV-FAIL-020",
+    "risk": 100,
+    "passed": 78,
+    "failed": 10,
+    "warned": 0,
+    "errored": 0,
+    "no_data": 66,
+    "assurance": "partial",
+    "reasons": [
+      "STREAM_DIVERGENCE",
+      "STILL_MISMATCH",
+      "STILL_GEOMETRY",
+      "FRAME_POSE",
+      "FACE_SCALE",
+      "FACE_MOTION",
+      "REAR_CROSSCHECK",
+      "INPUT_SOURCE",
+      "CAM_EXIF_CLOCK",
+      "FACE_TRAJECTORY"
+    ],
+    "evaluated": 91,
+    "possible": 122,
+    "excluded": 35,
+    "applicable": 157,
+    "excluded_reasons": {
+      "web-only capture": 15,
+      "active pose-gesture flow not enabled": 6,
+      "NFC capture not used": 5,
+      "HDR gainmap not present": 1,
+      "MRZ not required for DRIVER_LICENSE": 1,
+      "acoustic echo challenge not enabled": 1,
+      "eye catchlight challenge not enabled": 1,
+      "face/background flow segmentation not enabled": 1,
+      "gaze pursuit challenge not enabled": 1,
+      "no independent display preview readback on iOS": 1,
+      "no local device archive provided": 1,
+      "socket net_probe not enabled": 1
+    }
+  },
+  "sections": [
+    {
+      "family": "APP",
+      "title": "App & Environment",
+      "anchor": "section-APP",
+      "status": "fail",
+      "counts": {
+        "pass": 12,
+        "warn": 0,
+        "fail": 1,
+        "skip": 14,
+        "error": 0,
+        "total": 27,
+        "evaluated": 13,
+        "findings": 1,
+        "shadow_fails": 0
+      },
+      "pass_rate_pct": 92.3,
+      "evidence_ids": [],
+      "evidence_count": 0
+    },
+    {
+      "family": "CAM",
+      "title": "Camera & Streams",
+      "anchor": "section-CAM",
+      "status": "fail",
+      "counts": {
+        "pass": 30,
+        "warn": 0,
+        "fail": 8,
+        "skip": 11,
+        "error": 0,
+        "total": 49,
+        "evaluated": 38,
+        "findings": 6,
+        "shadow_fails": 2
+      },
+      "pass_rate_pct": 78.9,
+      "evidence_ids": [
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still",
+        "ev-id_front-still_raw",
+        "ev-id_front-postview",
+        "ev-id_front-video",
+        "ev-id_front-exif",
+        "ev-id_front-imu",
+        "ev-id_back-preview",
+        "ev-id_back-analysis",
+        "ev-id_back-still",
+        "ev-id_back-still_raw",
+        "ev-id_back-postview",
+        "ev-id_back-video",
+        "ev-id_back-exif",
+        "ev-id_back-imu",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still",
+        "ev-selfie-still_raw",
+        "ev-selfie-postview",
+        "ev-selfie-video",
+        "ev-selfie-exif",
+        "ev-selfie-imu"
+      ],
+      "evidence_count": 24
+    },
+    {
+      "family": "DOC",
+      "title": "Document Capture",
+      "anchor": "section-DOC",
+      "status": "pass",
+      "counts": {
+        "pass": 18,
+        "warn": 0,
+        "fail": 0,
+        "skip": 13,
+        "error": 0,
+        "total": 31,
+        "evaluated": 18,
+        "findings": 0,
+        "shadow_fails": 0
+      },
+      "pass_rate_pct": 100.0,
+      "evidence_ids": [
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still",
+        "ev-id_front-still_raw",
+        "ev-id_front-postview",
+        "ev-id_front-video",
+        "ev-id_front-ocr",
+        "ev-id_back-preview",
+        "ev-id_back-analysis",
+        "ev-id_back-still",
+        "ev-id_back-still_raw",
+        "ev-id_back-postview",
+        "ev-id_back-video",
+        "ev-id_back-ocr",
+        "ev-id_back-barcodes"
+      ],
+      "evidence_count": 15
+    },
+    {
+      "family": "FACE",
+      "title": "Face & Motion",
+      "anchor": "section-FACE",
+      "status": "fail",
+      "counts": {
+        "pass": 17,
+        "warn": 0,
+        "fail": 4,
+        "skip": 21,
+        "error": 0,
+        "total": 42,
+        "evaluated": 21,
+        "findings": 3,
+        "shadow_fails": 1
+      },
+      "pass_rate_pct": 81.0,
+      "evidence_ids": [
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still",
+        "ev-selfie-still_raw",
+        "ev-selfie-postview",
+        "ev-selfie-video",
+        "ev-selfie-imu"
+      ],
+      "evidence_count": 7
+    },
+    {
+      "family": "INFO",
+      "title": "Informational",
+      "anchor": "section-INFO",
+      "status": "pass",
+      "counts": {
+        "pass": 1,
+        "warn": 0,
+        "fail": 0,
+        "skip": 2,
+        "error": 0,
+        "total": 3,
+        "evaluated": 1,
+        "findings": 0,
+        "shadow_fails": 0
+      },
+      "pass_rate_pct": 100.0,
+      "evidence_ids": [],
+      "evidence_count": 0
+    },
+    {
+      "family": "NFC",
+      "title": "NFC Chip",
+      "anchor": "section-NFC",
+      "status": "skip",
+      "counts": {
+        "pass": 0,
+        "warn": 0,
+        "fail": 0,
+        "skip": 5,
+        "error": 0,
+        "total": 5,
+        "evaluated": 0,
+        "findings": 0,
+        "shadow_fails": 0
+      },
+      "pass_rate_pct": null,
+      "evidence_ids": [],
+      "evidence_count": 0
+    }
+  ],
+  "findings": [
+    {
+      "code": "SV-CAM-201",
+      "id": "buffer_divergence",
+      "title": "Camera streams",
+      "family": "CAM",
+      "weight": 3.0,
+      "detail": "id_front clusters=2 leak=['still'] maxMAD=28.9; id_back clusters=2 leak=['still'] maxMAD=36.0; selfie clusters=2 leak=['still'] maxMAD=33.6",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still_raw"
+      ]
+    },
+    {
+      "code": "SV-CAM-203",
+      "id": "still_vs_analysis",
+      "title": "Still vs stream",
+      "family": "CAM",
+      "weight": 3.0,
+      "detail": "id_front mad=28.9 (rot=90); id_back mad=36.0 (rot=90); selfie mad=33.6 (rot=90)",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still_raw"
+      ]
+    },
+    {
+      "code": "SV-CAM-223",
+      "id": "still_geometry",
+      "title": "Image geometry",
+      "family": "CAM",
+      "weight": 3.0,
+      "detail": "id_front still 4080x3072 != src 3072x4080; id_front still_container.original=false (4080x3072); id_back still 4080x3072 != src 3072x4080; id_back still_container.original=false (4080x3072); selfie still 3440x2448 != src 2448x3440",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still_raw"
+      ]
+    },
+    {
+      "code": "SV-CAM-238",
+      "id": "native_frame_pose",
+      "title": "Frame pose",
+      "family": "CAM",
+      "weight": 3.0,
+      "detail": "id_front exif_orient=1 still_rot=0 sensor_rot=90; id_back exif_orient=1 still_rot=0 sensor_rot=90; selfie exif_orient=1 still_rot=0 sensor_rot=270",
+      "evidence_ids": [
+        "ev-id_front-exif",
+        "ev-id_back-exif",
+        "ev-selfie-exif",
+        "ev-id_front-still"
+      ]
+    },
+    {
+      "code": "SV-CAM-248",
+      "id": "face_scale_streams",
+      "title": "Face scale in buffers",
+      "family": "CAM",
+      "weight": 3.0,
+      "detail": "id_front stream_scale={'preview': 1.0, 'analysis': 1.0, 'still': 1.77, 'video': 0.89}; selfie stream_scale={'preview': 1.0, 'analysis': 1.0, 'still': 1.87, 'video': 0.89}",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-301",
+      "id": "selfie_motion",
+      "title": "Device motion",
+      "family": "FACE",
+      "weight": 3.0,
+      "detail": "selfie gyro_std=0.0003 accel_std=0.0014",
+      "evidence_ids": [
+        "ev-selfie-imu",
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis"
+      ]
+    },
+    {
+      "code": "SV-FACE-327",
+      "id": "rear_crosscheck",
+      "title": "Second camera",
+      "family": "FACE",
+      "weight": 3.0,
+      "detail": "rear camera detected face n=1 during selfie",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-APP-107",
+      "id": "screen_input",
+      "title": "Screen input",
+      "family": "APP",
+      "weight": 2.25,
+      "detail": "device_class=1 (non-physical/synthetic input)",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-selfie-still"
+      ]
+    },
+    {
+      "code": "SV-CAM-213",
+      "id": "exif_clock",
+      "title": "Capture time",
+      "family": "CAM",
+      "weight": 2.0,
+      "detail": "id_front dt=2026:01:01 00:00:00 diff=30823011.0s; id_back dt=2026:01:01 00:00:00 diff=30823057.2s; selfie dt=2026:01:01 00:00:00 diff=30823094.5s",
+      "evidence_ids": [
+        "ev-id_front-exif",
+        "ev-id_back-exif",
+        "ev-selfie-exif",
+        "ev-id_front-still"
+      ]
+    },
+    {
+      "code": "SV-FACE-307",
+      "id": "face_trajectory",
+      "title": "Face motion",
+      "family": "FACE",
+      "weight": 2.0,
+      "detail": "selfie cap_seen=0.00 head_seen=1.00 (no ISP face trajectory)",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    }
+  ],
+  "shadows": [
+    {
+      "code": "SV-CAM-231",
+      "id": "stream_orientation",
+      "title": "Stream orientation",
+      "family": "CAM",
+      "weight": 0.25,
+      "detail": "id_front: {'preview': 'portrait', 'analysis': 'portrait', 'still': 'landscape', 'still_raw': 'portrait', 'video': 'portrait'}; id_back: {'preview': 'portrait', 'analysis': 'portrait', 'still': 'landscape', 'still_raw': 'portrait', 'video': 'portrait'}; selfie: {'preview': 'portrait', 'analysis': 'portrait', 'still': 'landscape', 'still_raw': 'portrait', 'video': 'portrait'}"
+    },
+    {
+      "code": "SV-CAM-247",
+      "id": "ambient_light",
+      "title": "Ambient light",
+      "family": "CAM",
+      "weight": 0.25,
+      "detail": "id_front lux=10.3 implied=128.6 diff=3.6EV; id_back lux=10.3 implied=128.6 diff=3.6EV; selfie lux=11.8 implied=575.6 diff=5.6EV"
+    },
+    {
+      "code": "SV-FACE-309",
+      "id": "sensor_vs_buffer_face",
+      "title": "Face position",
+      "family": "FACE",
+      "weight": 0.25,
+      "detail": "ISP n=0 != buffer n=1"
+    }
+  ],
+  "checks": [
+    {
+      "code": "SV-APP-101",
+      "id": "client_version",
+      "family": "APP",
+      "title": "App version",
+      "status": "pass",
+      "detail": "app_version=26.7.224 >= 26.7.0",
+      "weight": 1.5,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-selfie-still"
+      ]
+    },
+    {
+      "code": "SV-APP-102",
+      "id": "device_parameters",
+      "family": "APP",
+      "title": "Device parameters",
+      "status": "pass",
+      "detail": "model=Reference Phone device=panther release=17",
+      "weight": 1.5,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-selfie-still"
+      ]
+    },
+    {
+      "code": "SV-APP-103",
+      "id": "app_attestation",
+      "family": "APP",
+      "title": "App integrity",
+      "status": "skip",
+      "detail": "attestation unavailable: code=-16 · platform attestation unavailable",
+      "weight": 2.25,
+      "shadow": false,
+      "class": "critical",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-selfie-still"
+      ]
+    },
+    {
+      "code": "SV-APP-104",
+      "id": "runtime_integrity",
+      "family": "APP",
+      "title": "Camera runtime",
+      "status": "pass",
+      "detail": "clean runtime across 3 steps",
+      "weight": 2.25,
+      "shadow": false,
+      "class": "critical",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-selfie-still"
+      ]
+    },
+    {
+      "code": "SV-APP-105",
+      "id": "window_overlay",
+      "family": "APP",
+      "title": "Windows over the app",
+      "status": "pass",
+      "detail": "no window overlay or screen capture",
+      "weight": 1.5,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-selfie-still"
+      ]
+    },
+    {
+      "code": "SV-APP-106",
+      "id": "camera_source",
+      "family": "APP",
+      "title": "Camera source",
+      "status": "pass",
+      "detail": "stable camera sources {'BACK': ['0'], 'FRONT': ['1']}",
+      "weight": 2.25,
+      "shadow": false,
+      "class": "critical",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-selfie-still"
+      ]
+    },
+    {
+      "code": "SV-APP-107",
+      "id": "screen_input",
+      "family": "APP",
+      "title": "Screen input",
+      "status": "fail",
+      "detail": "device_class=1 (non-physical/synthetic input)",
+      "weight": 2.25,
+      "shadow": false,
+      "class": "critical",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-selfie-still"
+      ]
+    },
+    {
+      "code": "SV-APP-108",
+      "id": "remote_access",
+      "family": "APP",
+      "title": "Remote control",
+      "status": "pass",
+      "detail": "no remote access apps",
+      "weight": 1.5,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-selfie-still"
+      ]
+    },
+    {
+      "code": "SV-APP-109",
+      "id": "dev_tooling",
+      "family": "APP",
+      "title": "Developer tooling",
+      "status": "pass",
+      "detail": "no dev tooling or automation attached",
+      "weight": 1.5,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-selfie-still"
+      ]
+    },
+    {
+      "code": "SV-APP-110",
+      "id": "accessibility",
+      "family": "APP",
+      "title": "Accessibility",
+      "status": "pass",
+      "detail": "a11y=0",
+      "weight": 1.5,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-selfie-still"
+      ]
+    },
+    {
+      "code": "SV-APP-111",
+      "id": "debug_state",
+      "family": "APP",
+      "title": "USB debugging",
+      "status": "pass",
+      "detail": "USB/Wi-Fi debugging off",
+      "weight": 0.25,
+      "shadow": true,
+      "class": "shadow",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-selfie-still"
+      ]
+    },
+    {
+      "code": "SV-APP-112",
+      "id": "session_anchor",
+      "family": "APP",
+      "title": "Session consistency",
+      "status": "pass",
+      "detail": "session=sample-session-0001 challenge=sample-challenge-0001 anchored across 3 steps",
+      "weight": 2.25,
+      "shadow": false,
+      "class": "critical",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-selfie-still"
+      ]
+    },
+    {
+      "code": "SV-APP-113",
+      "id": "challenge_binding",
+      "family": "APP",
+      "title": "Session freshness",
+      "status": "skip",
+      "detail": "challenge_id has no parseable epoch (sample-challenge-0001)",
+      "weight": 2.25,
+      "shadow": false,
+      "class": "critical",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-selfie-still"
+      ]
+    },
+    {
+      "code": "SV-APP-114",
+      "id": "must_have",
+      "family": "APP",
+      "title": "Data completeness",
+      "status": "pass",
+      "detail": "all required signals present across 3 steps",
+      "weight": 1.5,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-selfie-still"
+      ]
+    },
+    {
+      "code": "SV-APP-115",
+      "id": "cross_profile_divergence",
+      "family": "APP",
+      "title": "Device profiles",
+      "status": "pass",
+      "detail": "consistent device profile (Reference Phone, Etc/GMT-10)",
+      "weight": 1.5,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-selfie-still"
+      ]
+    },
+    {
+      "code": "SV-APP-116",
+      "id": "web_camera_integrity",
+      "family": "APP",
+      "title": "Camera source (web)",
+      "status": "skip",
+      "detail": "web-only",
+      "weight": 1.0,
+      "shadow": false,
+      "class": "web",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-selfie-still"
+      ]
+    },
+    {
+      "code": "SV-APP-117",
+      "id": "secure_boot",
+      "family": "APP",
+      "title": "Device bootloader",
+      "status": "skip",
+      "detail": "attestation chain/boot state unverified offline (backend=secure_element)",
+      "weight": 2.25,
+      "shadow": false,
+      "class": "critical",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-selfie-still"
+      ]
+    },
+    {
+      "code": "SV-APP-118",
+      "id": "web_still_source",
+      "family": "APP",
+      "title": "Still source (web)",
+      "status": "skip",
+      "detail": "web-only",
+      "weight": 1.0,
+      "shadow": false,
+      "class": "web",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-selfie-still"
+      ]
+    },
+    {
+      "code": "SV-APP-119",
+      "id": "web_exif_app",
+      "family": "APP",
+      "title": "Still metadata (web)",
+      "status": "skip",
+      "detail": "web-only",
+      "weight": 1.0,
+      "shadow": false,
+      "class": "web",
+      "evidence_ids": [
+        "ev-id_front-exif",
+        "ev-id_back-exif",
+        "ev-selfie-exif"
+      ]
+    },
+    {
+      "code": "SV-APP-120",
+      "id": "web_exif_device",
+      "family": "APP",
+      "title": "Still vs device (web)",
+      "status": "skip",
+      "detail": "web-only",
+      "weight": 1.0,
+      "shadow": false,
+      "class": "web",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-selfie-still"
+      ]
+    },
+    {
+      "code": "SV-APP-121",
+      "id": "web_track_physics",
+      "family": "APP",
+      "title": "Camera track (web)",
+      "status": "skip",
+      "detail": "web-only",
+      "weight": 1.0,
+      "shadow": false,
+      "class": "web",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-selfie-still"
+      ]
+    },
+    {
+      "code": "SV-APP-122",
+      "id": "web_invite",
+      "family": "APP",
+      "title": "Session link",
+      "status": "skip",
+      "detail": "web-only",
+      "weight": 1.0,
+      "shadow": false,
+      "class": "web",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-selfie-still"
+      ]
+    },
+    {
+      "code": "SV-APP-123",
+      "id": "web_env_tier",
+      "family": "APP",
+      "title": "Browser class",
+      "status": "skip",
+      "detail": "web-only",
+      "weight": 1.0,
+      "shadow": false,
+      "class": "web",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-selfie-still"
+      ]
+    },
+    {
+      "code": "SV-APP-124",
+      "id": "web_bot_flags",
+      "family": "APP",
+      "title": "Automation signs",
+      "status": "skip",
+      "detail": "web-only",
+      "weight": 1.0,
+      "shadow": false,
+      "class": "web",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-selfie-still"
+      ]
+    },
+    {
+      "code": "SV-APP-125",
+      "id": "web_top_level",
+      "family": "APP",
+      "title": "Capture page",
+      "status": "skip",
+      "detail": "web-only",
+      "weight": 1.0,
+      "shadow": false,
+      "class": "web",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-selfie-still"
+      ]
+    },
+    {
+      "code": "SV-APP-126",
+      "id": "web_landing_anchor",
+      "family": "APP",
+      "title": "Same landing page",
+      "status": "skip",
+      "detail": "web-only",
+      "weight": 1.0,
+      "shadow": false,
+      "class": "web",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-selfie-still"
+      ]
+    },
+    {
+      "code": "SV-APP-127",
+      "id": "dns_leak",
+      "family": "APP",
+      "title": "DNS resolvers",
+      "status": "skip",
+      "detail": "private resolvers only: ['192.0.2.1']",
+      "weight": 1.5,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-selfie-still"
+      ]
+    },
+    {
+      "code": "SV-CAM-201",
+      "id": "buffer_divergence",
+      "family": "CAM",
+      "title": "Camera streams",
+      "status": "fail",
+      "detail": "id_front clusters=2 leak=['still'] maxMAD=28.9; id_back clusters=2 leak=['still'] maxMAD=36.0; selfie clusters=2 leak=['still'] maxMAD=33.6",
+      "weight": 3.0,
+      "shadow": false,
+      "class": "critical",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still_raw"
+      ]
+    },
+    {
+      "code": "SV-CAM-202",
+      "id": "buffer_freshness",
+      "family": "CAM",
+      "title": "Frame freshness",
+      "status": "pass",
+      "detail": "id_front dt=2.6ms freeze_dt=5.5ms; id_back dt=51.5ms freeze_dt=3.8ms; selfie dt=91.4ms freeze_dt=92.3ms",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still_raw"
+      ]
+    },
+    {
+      "code": "SV-CAM-203",
+      "id": "still_vs_analysis",
+      "family": "CAM",
+      "title": "Still vs stream",
+      "status": "fail",
+      "detail": "id_front mad=28.9 (rot=90); id_back mad=36.0 (rot=90); selfie mad=33.6 (rot=90)",
+      "weight": 3.0,
+      "shadow": false,
+      "class": "critical",
+      "metrics": {
+        "max_mad": 35.98
+      },
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still_raw"
+      ]
+    },
+    {
+      "code": "SV-CAM-204",
+      "id": "capture_vs_pixels",
+      "family": "CAM",
+      "title": "Capture parameters",
+      "status": "pass",
+      "detail": "id_front luma=101 iso=320 GT=6.7; id_back luma=110 iso=320 GT=6.7; selfie luma=121 iso=125 GT=2.1",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still_raw"
+      ]
+    },
+    {
+      "code": "SV-CAM-205",
+      "id": "exposure_coherence",
+      "family": "CAM",
+      "title": "Exposure",
+      "status": "pass",
+      "detail": "id_front live_vs_still=0.00EV; id_back cap_vs_exif=1.18EV; selfie cap_vs_exif=0.70EV",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-exif",
+        "ev-id_back-exif",
+        "ev-selfie-exif",
+        "ev-id_front-still"
+      ]
+    },
+    {
+      "code": "SV-CAM-206",
+      "id": "sensor_noise",
+      "family": "CAM",
+      "title": "Image character",
+      "status": "pass",
+      "detail": "id_front noise_std=8.63; id_back noise_std=10.48; selfie noise_std=6.45",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still_raw"
+      ]
+    },
+    {
+      "code": "SV-CAM-207",
+      "id": "jpeg_encoder",
+      "family": "CAM",
+      "title": "Image format",
+      "status": "skip",
+      "detail": "no JPEG bytes for quantisation tables",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still",
+        "ev-id_back-preview"
+      ]
+    },
+    {
+      "code": "SV-CAM-208",
+      "id": "camera_signature",
+      "family": "CAM",
+      "title": "Camera profile",
+      "status": "pass",
+      "detail": "id_front matched cam=0; id_back matched cam=0",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-exif",
+        "ev-id_back-exif",
+        "ev-selfie-exif",
+        "ev-id_front-still"
+      ]
+    },
+    {
+      "code": "SV-CAM-209",
+      "id": "exif_signature",
+      "family": "CAM",
+      "title": "Image data",
+      "status": "pass",
+      "detail": "id_front ok; id_back ok; selfie ok",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-exif",
+        "ev-id_back-exif",
+        "ev-selfie-exif",
+        "ev-id_front-still"
+      ]
+    },
+    {
+      "code": "SV-CAM-210",
+      "id": "raw_sensor",
+      "family": "CAM",
+      "title": "Sensor data",
+      "status": "pass",
+      "detail": "id_front RAW 510x384; id_back RAW 510x384; selfie RAW 573x408",
+      "weight": 3.0,
+      "shadow": false,
+      "class": "critical",
+      "evidence_ids": [
+        "ev-id_front-still_raw",
+        "ev-id_back-still_raw",
+        "ev-selfie-still_raw",
+        "ev-id_front-still"
+      ]
+    },
+    {
+      "code": "SV-CAM-211",
+      "id": "exif_provenance",
+      "family": "CAM",
+      "title": "Image origin",
+      "status": "pass",
+      "detail": "id_front make=Reference model=Reference Phone; id_back make=Reference model=Reference Phone; selfie make=Reference model=Reference Phone",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-exif",
+        "ev-id_back-exif",
+        "ev-selfie-exif",
+        "ev-id_front-still"
+      ]
+    },
+    {
+      "code": "SV-CAM-212",
+      "id": "exif_capture_match",
+      "family": "CAM",
+      "title": "Capture consistency",
+      "status": "pass",
+      "detail": "id_front iso=146.0/320 focal=6.81/6.809999942779541; id_back iso=141.0/320 focal=6.81/6.809999942779541; selfie iso=77.0/125 focal=2.74/2.740000009536743",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-exif",
+        "ev-id_back-exif",
+        "ev-selfie-exif",
+        "ev-id_front-still"
+      ]
+    },
+    {
+      "code": "SV-CAM-213",
+      "id": "exif_clock",
+      "family": "CAM",
+      "title": "Capture time",
+      "status": "fail",
+      "detail": "id_front dt=2026:01:01 00:00:00 diff=30823011.0s; id_back dt=2026:01:01 00:00:00 diff=30823057.2s; selfie dt=2026:01:01 00:00:00 diff=30823094.5s",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-exif",
+        "ev-id_back-exif",
+        "ev-selfie-exif",
+        "ev-id_front-still"
+      ]
+    },
+    {
+      "code": "SV-CAM-214",
+      "id": "capture_timing",
+      "family": "CAM",
+      "title": "Frame cadence",
+      "status": "pass",
+      "detail": "monotonic steps=3 streams_checked=6",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still",
+        "ev-id_back-preview"
+      ]
+    },
+    {
+      "code": "SV-CAM-215",
+      "id": "rolling_shutter",
+      "family": "CAM",
+      "title": "Shutter behaviour",
+      "status": "pass",
+      "detail": "n=3 ratios=[0.407, 0.407, 0.851]",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "metrics": {
+        "estimated": false
+      },
+      "evidence_ids": [
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still",
+        "ev-id_back-preview"
+      ]
+    },
+    {
+      "code": "SV-CAM-216",
+      "id": "camera_source",
+      "family": "CAM",
+      "title": "Camera switch",
+      "status": "pass",
+      "detail": "stable per facing {'BACK': ['0'], 'FRONT': ['1']}",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still",
+        "ev-id_back-preview"
+      ]
+    },
+    {
+      "code": "SV-CAM-217",
+      "id": "frame_jitter",
+      "family": "CAM",
+      "title": "Frame rate",
+      "status": "pass",
+      "detail": "streams=6 max_cv=1.17967",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still",
+        "ev-id_back-preview"
+      ]
+    },
+    {
+      "code": "SV-CAM-218",
+      "id": "challenge_response",
+      "family": "CAM",
+      "title": "Camera response",
+      "status": "skip",
+      "detail": "no flash response sequence",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still",
+        "ev-id_back-preview"
+      ]
+    },
+    {
+      "code": "SV-CAM-219",
+      "id": "video_stream",
+      "family": "CAM",
+      "title": "Video stream",
+      "status": "skip",
+      "detail": "net_probe not run",
+      "weight": 3.0,
+      "shadow": false,
+      "class": "critical",
+      "evidence_ids": [
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still",
+        "ev-id_back-preview"
+      ]
+    },
+    {
+      "code": "SV-CAM-220",
+      "id": "stream_latency",
+      "family": "CAM",
+      "title": "Video latency",
+      "status": "pass",
+      "detail": "median=895ms lags_ms=[895.0, 1534.0, 233.0]",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still",
+        "ev-id_back-preview"
+      ]
+    },
+    {
+      "code": "SV-CAM-221",
+      "id": "camera_characteristics",
+      "family": "CAM",
+      "title": "Camera capabilities",
+      "status": "pass",
+      "detail": "capture params within sensor limits (2 steps)",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still",
+        "ev-id_back-preview"
+      ]
+    },
+    {
+      "code": "SV-CAM-222",
+      "id": "raw_texture",
+      "family": "CAM",
+      "title": "Image structure",
+      "status": "pass",
+      "detail": "id_front std=33.3 fill=1.00; id_back std=33.1 fill=1.00; selfie std=60.1 fill=1.00",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-still_raw",
+        "ev-id_back-still_raw",
+        "ev-selfie-still_raw",
+        "ev-id_front-still"
+      ]
+    },
+    {
+      "code": "SV-CAM-223",
+      "id": "still_geometry",
+      "family": "CAM",
+      "title": "Image geometry",
+      "status": "fail",
+      "detail": "id_front still 4080x3072 != src 3072x4080; id_front still_container.original=false (4080x3072); id_back still 4080x3072 != src 3072x4080; id_back still_container.original=false (4080x3072); selfie still 3440x2448 != src 2448x3440",
+      "weight": 3.0,
+      "shadow": false,
+      "class": "critical",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still_raw"
+      ]
+    },
+    {
+      "code": "SV-CAM-224",
+      "id": "loop_replay",
+      "family": "CAM",
+      "title": "Repeated frames",
+      "status": "pass",
+      "detail": "distinct digests=3",
+      "weight": 3.0,
+      "shadow": false,
+      "class": "critical",
+      "evidence_ids": [
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still",
+        "ev-id_back-preview"
+      ]
+    },
+    {
+      "code": "SV-CAM-225",
+      "id": "imu_scene",
+      "family": "CAM",
+      "title": "Device orientation",
+      "status": "pass",
+      "detail": "gravity magnitudes [9.81, 9.79, 9.8]",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-imu",
+        "ev-id_back-imu",
+        "ev-selfie-imu"
+      ]
+    },
+    {
+      "code": "SV-CAM-226",
+      "id": "raw_shutter_match",
+      "family": "CAM",
+      "title": "Sensor frame",
+      "status": "pass",
+      "detail": "id_front shutter_dt=0.0ms; id_back shutter_dt=0.0ms; selfie shutter_dt=0.0ms",
+      "weight": 3.0,
+      "shadow": false,
+      "class": "critical",
+      "evidence_ids": [
+        "ev-id_front-still_raw",
+        "ev-id_back-still_raw",
+        "ev-selfie-still_raw",
+        "ev-id_front-still"
+      ]
+    },
+    {
+      "code": "SV-CAM-227",
+      "id": "raw_bayer_physics",
+      "family": "CAM",
+      "title": "Sensor signal",
+      "status": "pass",
+      "detail": "id_front Gr/Gb=0.27% std=33.3 fill=1.00; id_back Gr/Gb=0.26% std=33.1 fill=1.00; selfie Gr/Gb=0.23% std=60.1 fill=1.00",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-still_raw",
+        "ev-id_back-still_raw",
+        "ev-selfie-still_raw",
+        "ev-id_front-still"
+      ]
+    },
+    {
+      "code": "SV-CAM-228",
+      "id": "exposure_challenge",
+      "family": "CAM",
+      "title": "Light response",
+      "status": "skip",
+      "detail": "no committed exposure probe",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still",
+        "ev-id_back-preview"
+      ]
+    },
+    {
+      "code": "SV-CAM-229",
+      "id": "lens_focus_scene",
+      "family": "CAM",
+      "title": "Lens focus",
+      "status": "pass",
+      "detail": "id_front focus=4.07 lap_mean=43.0; id_back focus=4.00 lap_mean=55.4; selfie focus=0.00 lap_mean=32.1",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still_raw"
+      ]
+    },
+    {
+      "code": "SV-CAM-230",
+      "id": "physical_lens_witness",
+      "family": "CAM",
+      "title": "Second lens",
+      "status": "skip",
+      "detail": "no second physical lens luma",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still",
+        "ev-id_back-preview"
+      ]
+    },
+    {
+      "code": "SV-CAM-231",
+      "id": "stream_orientation",
+      "family": "CAM",
+      "title": "Stream orientation",
+      "status": "fail",
+      "detail": "id_front: {'preview': 'portrait', 'analysis': 'portrait', 'still': 'landscape', 'still_raw': 'portrait', 'video': 'portrait'}; id_back: {'preview': 'portrait', 'analysis': 'portrait', 'still': 'landscape', 'still_raw': 'portrait', 'video': 'portrait'}; selfie: {'preview': 'portrait', 'analysis': 'portrait', 'still': 'landscape', 'still_raw': 'portrait', 'video': 'portrait'}",
+      "weight": 0.25,
+      "shadow": true,
+      "class": "shadow",
+      "evidence_ids": [
+        "ev-id_front-still_raw",
+        "ev-id_back-still_raw",
+        "ev-selfie-still_raw",
+        "ev-id_front-still"
+      ]
+    },
+    {
+      "code": "SV-CAM-232",
+      "id": "sensor_clock_domain",
+      "family": "CAM",
+      "title": "Camera clock",
+      "status": "pass",
+      "detail": "streams=15 max_offset_ms=5483.7",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-imu",
+        "ev-id_back-imu",
+        "ev-selfie-imu"
+      ]
+    },
+    {
+      "code": "SV-CAM-233",
+      "id": "sensor_farm",
+      "family": "CAM",
+      "title": "Camera uniqueness",
+      "status": "pass",
+      "detail": "hot_pixels=0 unique",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still",
+        "ev-id_back-preview"
+      ]
+    },
+    {
+      "code": "SV-CAM-234",
+      "id": "capture_notary",
+      "family": "CAM",
+      "title": "Frame signature",
+      "status": "skip",
+      "detail": "no verified frame signature",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still",
+        "ev-id_back-preview"
+      ]
+    },
+    {
+      "code": "SV-CAM-235",
+      "id": "shutter_gyro",
+      "family": "CAM",
+      "title": "Motion and frame",
+      "status": "skip",
+      "detail": "insufficient shutter_gyro motion",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-imu",
+        "ev-id_back-imu",
+        "ev-selfie-imu"
+      ]
+    },
+    {
+      "code": "SV-CAM-236",
+      "id": "dark_frame",
+      "family": "CAM",
+      "title": "Sensor fingerprint",
+      "status": "pass",
+      "detail": "id_front 4080x3072 std=0.63 hot=0; id_back 4080x3072 std=0.63 hot=0",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still_raw"
+      ]
+    },
+    {
+      "code": "SV-CAM-237",
+      "id": "web_frame_cadence",
+      "family": "CAM",
+      "title": "Camera frame cadence",
+      "status": "skip",
+      "detail": "web-only",
+      "weight": 1.0,
+      "shadow": false,
+      "class": "web",
+      "evidence_ids": [
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still",
+        "ev-id_back-preview"
+      ]
+    },
+    {
+      "code": "SV-CAM-238",
+      "id": "native_frame_pose",
+      "family": "CAM",
+      "title": "Frame pose",
+      "status": "fail",
+      "detail": "id_front exif_orient=1 still_rot=0 sensor_rot=90; id_back exif_orient=1 still_rot=0 sensor_rot=90; selfie exif_orient=1 still_rot=0 sensor_rot=270",
+      "weight": 3.0,
+      "shadow": false,
+      "class": "critical",
+      "evidence_ids": [
+        "ev-id_front-exif",
+        "ev-id_back-exif",
+        "ev-selfie-exif",
+        "ev-id_front-still"
+      ]
+    },
+    {
+      "code": "SV-CAM-239",
+      "id": "format_gap",
+      "family": "CAM",
+      "title": "Other photo formats",
+      "status": "pass",
+      "detail": "id_front:RAW, id_front:fmt_raw10, id_back:RAW, id_back:fmt_raw10, selfie:RAW",
+      "weight": 0.25,
+      "shadow": true,
+      "class": "shadow",
+      "evidence_ids": [
+        "ev-id_front-still_raw",
+        "ev-id_back-still_raw",
+        "ev-selfie-still_raw",
+        "ev-id_front-still"
+      ]
+    },
+    {
+      "code": "SV-CAM-240",
+      "id": "buffer_bytes_match",
+      "family": "CAM",
+      "title": "Frame bytes",
+      "status": "pass",
+      "detail": "verified 6 stream luma digests",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still",
+        "ev-id_back-preview"
+      ]
+    },
+    {
+      "code": "SV-CAM-241",
+      "id": "still_exif_bytes",
+      "family": "CAM",
+      "title": "Photo metadata",
+      "status": "pass",
+      "detail": "still EXIF verified across 3 steps",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-exif",
+        "ev-id_back-exif",
+        "ev-selfie-exif"
+      ]
+    },
+    {
+      "code": "SV-CAM-242",
+      "id": "still_bytes_geometry",
+      "family": "CAM",
+      "title": "Photo size",
+      "status": "pass",
+      "detail": "aspect ratios match sensor across 3 steps",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still",
+        "ev-id_back-preview"
+      ]
+    },
+    {
+      "code": "SV-CAM-243",
+      "id": "buffer_result_link",
+      "family": "CAM",
+      "title": "Frame and camera",
+      "status": "pass",
+      "detail": "buffer-result links verified (7 checks)",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still",
+        "ev-id_back-preview"
+      ]
+    },
+    {
+      "code": "SV-CAM-244",
+      "id": "buffer_layout",
+      "family": "CAM",
+      "title": "Frame structure",
+      "status": "pass",
+      "detail": "buffer layouts valid (6 streams)",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still",
+        "ev-id_back-preview"
+      ]
+    },
+    {
+      "code": "SV-CAM-245",
+      "id": "exif_thumb_match",
+      "family": "CAM",
+      "title": "Photo thumbnail",
+      "status": "skip",
+      "detail": "no comparable EXIF thumbnail luma",
+      "weight": 0.25,
+      "shadow": true,
+      "class": "shadow",
+      "evidence_ids": [
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still",
+        "ev-id_back-preview"
+      ]
+    },
+    {
+      "code": "SV-CAM-246",
+      "id": "gainmap_present",
+      "family": "CAM",
+      "title": "Photo HDR layer",
+      "status": "skip",
+      "detail": "no HDR gainmap present",
+      "weight": 0.25,
+      "shadow": true,
+      "class": "shadow",
+      "evidence_ids": [
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still",
+        "ev-id_back-preview"
+      ]
+    },
+    {
+      "code": "SV-CAM-247",
+      "id": "ambient_light",
+      "family": "CAM",
+      "title": "Ambient light",
+      "status": "fail",
+      "detail": "id_front lux=10.3 implied=128.6 diff=3.6EV; id_back lux=10.3 implied=128.6 diff=3.6EV; selfie lux=11.8 implied=575.6 diff=5.6EV",
+      "weight": 0.25,
+      "shadow": true,
+      "class": "shadow",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still_raw"
+      ]
+    },
+    {
+      "code": "SV-CAM-248",
+      "id": "face_scale_streams",
+      "family": "CAM",
+      "title": "Face scale in buffers",
+      "status": "fail",
+      "detail": "id_front stream_scale={'preview': 1.0, 'analysis': 1.0, 'still': 1.77, 'video': 0.89}; selfie stream_scale={'preview': 1.0, 'analysis': 1.0, 'still': 1.87, 'video': 0.89}",
+      "weight": 3.0,
+      "shadow": false,
+      "class": "critical",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still_raw"
+      ]
+    },
+    {
+      "code": "SV-CAM-249",
+      "id": "pixel_rotation",
+      "family": "CAM",
+      "title": "Frame rotation",
+      "status": "skip",
+      "detail": "no matching still/analysis pair for rotation check",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still",
+        "ev-id_back-preview"
+      ]
+    },
+    {
+      "code": "SV-DOC-401",
+      "id": "display_recapture",
+      "family": "DOC",
+      "title": "Original document",
+      "status": "pass",
+      "detail": "id_front periodic=0.056; id_back periodic=0.056",
+      "weight": 2.25,
+      "shadow": false,
+      "class": "critical",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still_raw"
+      ]
+    },
+    {
+      "code": "SV-DOC-402",
+      "id": "processable_submission",
+      "family": "DOC",
+      "title": "Capture legibility",
+      "status": "pass",
+      "detail": "id_front 4080x3072; id_back 4080x3072",
+      "weight": 1.5,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still_raw"
+      ]
+    },
+    {
+      "code": "SV-DOC-403",
+      "id": "glare",
+      "family": "DOC",
+      "title": "Glare",
+      "status": "pass",
+      "detail": "id_front frac=0.000 hot=0/64; id_back frac=0.000 hot=0/64",
+      "weight": 1.5,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still_raw"
+      ]
+    },
+    {
+      "code": "SV-DOC-404",
+      "id": "blur",
+      "family": "DOC",
+      "title": "Sharpness",
+      "status": "pass",
+      "detail": "id_front p75=55.0 mean=43.0; id_back p75=79.0 mean=55.4",
+      "weight": 1.5,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still_raw"
+      ]
+    },
+    {
+      "code": "SV-DOC-405",
+      "id": "color",
+      "family": "DOC",
+      "title": "Document colours",
+      "status": "skip",
+      "detail": "no color JPEG data",
+      "weight": 1.5,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-id_front-preview",
+        "ev-id_front-analysis"
+      ]
+    },
+    {
+      "code": "SV-DOC-406",
+      "id": "screen_recapture",
+      "family": "DOC",
+      "title": "Recapture",
+      "status": "pass",
+      "detail": "id_front border_dark=0.00 periodic=0.056; id_back border_dark=0.00 periodic=0.056",
+      "weight": 2.25,
+      "shadow": false,
+      "class": "critical",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still_raw"
+      ]
+    },
+    {
+      "code": "SV-DOC-407",
+      "id": "double_side",
+      "family": "DOC",
+      "title": "Document sides",
+      "status": "pass",
+      "detail": "DRIVER_LICENSE sides=['id_back', 'id_front']",
+      "weight": 1.5,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still_raw"
+      ]
+    },
+    {
+      "code": "SV-DOC-408",
+      "id": "document_present",
+      "family": "DOC",
+      "title": "Document present",
+      "status": "pass",
+      "detail": "id_front fill=1.00 content=0.98 ocr=True; id_back fill=1.00 content=0.92 ocr=True",
+      "weight": 2.25,
+      "shadow": false,
+      "class": "critical",
+      "evidence_ids": [
+        "ev-id_front-ocr",
+        "ev-id_back-ocr",
+        "ev-id_front-still",
+        "ev-id_front-preview"
+      ]
+    },
+    {
+      "code": "SV-DOC-409",
+      "id": "document_portrait",
+      "family": "DOC",
+      "title": "Document portrait",
+      "status": "pass",
+      "detail": "portrait face found n=1",
+      "weight": 1.5,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-id_front-preview",
+        "ev-id_front-analysis"
+      ]
+    },
+    {
+      "code": "SV-DOC-410",
+      "id": "portrait_sticker",
+      "family": "DOC",
+      "title": "Portrait integrity",
+      "status": "pass",
+      "detail": "printed portrait sides=1 spread=99.0 dluma=0.0",
+      "weight": 1.5,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-id_front-preview",
+        "ev-id_front-analysis"
+      ]
+    },
+    {
+      "code": "SV-DOC-411",
+      "id": "expiration",
+      "family": "DOC",
+      "title": "Validity",
+      "status": "pass",
+      "detail": "expiry=2028-04-07 >= 2026-12-23",
+      "weight": 1.5,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-ocr",
+        "ev-id_back-ocr"
+      ]
+    },
+    {
+      "code": "SV-DOC-412",
+      "id": "age_18",
+      "family": "DOC",
+      "title": "Age",
+      "status": "skip",
+      "detail": "no date of birth parsed",
+      "weight": 1.5,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-ocr",
+        "ev-id_back-ocr"
+      ]
+    },
+    {
+      "code": "SV-DOC-413",
+      "id": "issue_date",
+      "family": "DOC",
+      "title": "Issue date",
+      "status": "skip",
+      "detail": "no issue date parsed",
+      "weight": 1.5,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-ocr",
+        "ev-id_back-ocr"
+      ]
+    },
+    {
+      "code": "SV-DOC-414",
+      "id": "doc_sim",
+      "family": "DOC",
+      "title": "Document template",
+      "status": "pass",
+      "detail": "DRIVER_LICENSE matched keywords=['DRIVER', 'LICENCE', 'VICROADS']",
+      "weight": 1.5,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-ocr",
+        "ev-id_back-ocr"
+      ]
+    },
+    {
+      "code": "SV-DOC-415",
+      "id": "allowed_id_type",
+      "family": "DOC",
+      "title": "Document type",
+      "status": "pass",
+      "detail": "doc_type=DRIVER_LICENSE",
+      "weight": 2.25,
+      "shadow": false,
+      "class": "critical",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-id_front-preview",
+        "ev-id_front-analysis"
+      ]
+    },
+    {
+      "code": "SV-DOC-416",
+      "id": "barcode",
+      "family": "DOC",
+      "title": "Machine-readable zone",
+      "status": "pass",
+      "detail": "barcodes=['CODE_128']",
+      "weight": 1.5,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_back-barcodes"
+      ]
+    },
+    {
+      "code": "SV-DOC-417",
+      "id": "aamva_ocr",
+      "family": "DOC",
+      "title": "Document data",
+      "status": "skip",
+      "detail": "no AAMVA PDF417 barcode",
+      "weight": 1.5,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-ocr",
+        "ev-id_back-ocr",
+        "ev-id_back-barcodes"
+      ]
+    },
+    {
+      "code": "SV-DOC-418",
+      "id": "document_repeat",
+      "family": "DOC",
+      "title": "Document history",
+      "status": "pass",
+      "detail": "new document digest=7d33e261c138",
+      "weight": 1.5,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-ocr",
+        "ev-id_back-ocr"
+      ]
+    },
+    {
+      "code": "SV-DOC-419",
+      "id": "doc_flash",
+      "family": "DOC",
+      "title": "Document illumination",
+      "status": "skip",
+      "detail": "no torch flash pair on document",
+      "weight": 1.5,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-id_front-preview",
+        "ev-id_front-analysis"
+      ]
+    },
+    {
+      "code": "SV-DOC-420",
+      "id": "identity_travel",
+      "family": "DOC",
+      "title": "Document geography",
+      "status": "pass",
+      "detail": "doc=AU matches session=AU",
+      "weight": 1.5,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-ocr",
+        "ev-id_back-ocr"
+      ]
+    },
+    {
+      "code": "SV-DOC-421",
+      "id": "field_agreement",
+      "family": "DOC",
+      "title": "Data agreement",
+      "status": "pass",
+      "detail": "agreed across 1 field(s)",
+      "weight": 1.5,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-ocr",
+        "ev-id_back-ocr",
+        "ev-id_back-barcodes"
+      ]
+    },
+    {
+      "code": "SV-DOC-422",
+      "id": "mrz_composite",
+      "family": "DOC",
+      "title": "Document checksum",
+      "status": "skip",
+      "detail": "no valid MRZ lines",
+      "weight": 1.5,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-ocr",
+        "ev-id_back-ocr"
+      ]
+    },
+    {
+      "code": "SV-DOC-423",
+      "id": "document_fill",
+      "family": "DOC",
+      "title": "Document fills the frame",
+      "status": "pass",
+      "detail": "id_front fill=1.00; id_back fill=1.00",
+      "weight": 1.5,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still_raw"
+      ]
+    },
+    {
+      "code": "SV-DOC-424",
+      "id": "document_continuity",
+      "family": "DOC",
+      "title": "Live document",
+      "status": "skip",
+      "detail": "document burst < 2 frames",
+      "weight": 2.25,
+      "shadow": false,
+      "class": "critical",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-id_front-preview",
+        "ev-id_front-analysis"
+      ]
+    },
+    {
+      "code": "SV-DOC-425",
+      "id": "print_halftone",
+      "family": "DOC",
+      "title": "Original, not a copy",
+      "status": "pass",
+      "detail": "id_front ratio=0.43; id_back ratio=0.53",
+      "weight": 1.5,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_front-preview",
+        "ev-id_front-analysis",
+        "ev-id_front-still_raw"
+      ]
+    },
+    {
+      "code": "SV-DOC-426",
+      "id": "doc_still_vs_preview",
+      "family": "DOC",
+      "title": "Still matches the live frame",
+      "status": "skip",
+      "detail": "no independent preview/still luma pair",
+      "weight": 2.25,
+      "shadow": false,
+      "class": "critical",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-id_front-preview",
+        "ev-id_front-analysis"
+      ]
+    },
+    {
+      "code": "SV-DOC-427",
+      "id": "web_capture_lag",
+      "family": "DOC",
+      "title": "Shutter frame",
+      "status": "skip",
+      "detail": "web-only",
+      "weight": 1.0,
+      "shadow": false,
+      "class": "web",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-id_front-preview",
+        "ev-id_front-analysis"
+      ]
+    },
+    {
+      "code": "SV-DOC-428",
+      "id": "web_buffer_pack",
+      "family": "DOC",
+      "title": "Frame pack",
+      "status": "skip",
+      "detail": "web-only",
+      "weight": 1.0,
+      "shadow": false,
+      "class": "web",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-id_front-preview",
+        "ev-id_front-analysis"
+      ]
+    },
+    {
+      "code": "SV-DOC-429",
+      "id": "web_best_frame",
+      "family": "DOC",
+      "title": "Best frame",
+      "status": "skip",
+      "detail": "web-only",
+      "weight": 1.0,
+      "shadow": false,
+      "class": "web",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-id_front-preview",
+        "ev-id_front-analysis"
+      ]
+    },
+    {
+      "code": "SV-DOC-430",
+      "id": "web_doc_quad",
+      "family": "DOC",
+      "title": "Live paper",
+      "status": "skip",
+      "detail": "web-only",
+      "weight": 1.0,
+      "shadow": false,
+      "class": "web",
+      "evidence_ids": [
+        "ev-id_front-still",
+        "ev-id_back-still",
+        "ev-id_front-preview",
+        "ev-id_front-analysis"
+      ]
+    },
+    {
+      "code": "SV-DOC-431",
+      "id": "mrz_readable",
+      "family": "DOC",
+      "title": "Machine-readable zone",
+      "status": "skip",
+      "detail": "partial non-passport MRZ lines=0",
+      "weight": 1.5,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-id_front-ocr",
+        "ev-id_back-ocr"
+      ]
+    },
+    {
+      "code": "SV-FACE-301",
+      "id": "selfie_motion",
+      "family": "FACE",
+      "title": "Device motion",
+      "status": "fail",
+      "detail": "selfie gyro_std=0.0003 accel_std=0.0014",
+      "weight": 3.0,
+      "shadow": false,
+      "class": "critical",
+      "evidence_ids": [
+        "ev-selfie-imu",
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis"
+      ]
+    },
+    {
+      "code": "SV-FACE-302",
+      "id": "micro_motion",
+      "family": "FACE",
+      "title": "Natural motion",
+      "status": "skip",
+      "detail": "selfie burst < 2 frames",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-303",
+      "id": "screen_refresh",
+      "family": "FACE",
+      "title": "Live scene",
+      "status": "pass",
+      "detail": "selfie band_score=2.17",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-304",
+      "id": "motion_parallax",
+      "family": "FACE",
+      "title": "Scene depth",
+      "status": "skip",
+      "detail": "no face-vs-background optical flow ratio",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-305",
+      "id": "selfie_flash",
+      "family": "FACE",
+      "title": "Face illumination",
+      "status": "skip",
+      "detail": "no selfie flash brightness pair",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-306",
+      "id": "flash_color",
+      "family": "FACE",
+      "title": "Colour illumination",
+      "status": "skip",
+      "detail": "no colour flash sequence",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-307",
+      "id": "face_trajectory",
+      "family": "FACE",
+      "title": "Face motion",
+      "status": "fail",
+      "detail": "selfie cap_seen=0.00 head_seen=1.00 (no ISP face trajectory)",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-308",
+      "id": "multiple_faces",
+      "family": "FACE",
+      "title": "Face count",
+      "status": "pass",
+      "detail": "selfie faces=[1]",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-309",
+      "id": "sensor_vs_buffer_face",
+      "family": "FACE",
+      "title": "Face position",
+      "status": "fail",
+      "detail": "ISP n=0 != buffer n=1",
+      "weight": 0.25,
+      "shadow": true,
+      "class": "shadow",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-310",
+      "id": "pose_position",
+      "family": "FACE",
+      "title": "Pose",
+      "status": "pass",
+      "detail": "center=(0.41,0.49) yaw=5.3 pitch=0.1 roll=-0.1",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-311",
+      "id": "gesture_timing",
+      "family": "FACE",
+      "title": "Gesture timing",
+      "status": "skip",
+      "detail": "flow has no pose gestures",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-312",
+      "id": "selfie_motion",
+      "family": "FACE",
+      "title": "Selfie motion",
+      "status": "skip",
+      "detail": "only 1 selfie step(s)",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-313",
+      "id": "gesture_cadence",
+      "family": "FACE",
+      "title": "Gesture rhythm",
+      "status": "skip",
+      "detail": "flow has no pose gestures",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-314",
+      "id": "pose_repeat",
+      "family": "FACE",
+      "title": "Pose variety",
+      "status": "skip",
+      "detail": "flow has no pose gestures",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-315",
+      "id": "identity_selfie",
+      "family": "FACE",
+      "title": "Selfie present",
+      "status": "pass",
+      "detail": "selfie step present with still and face",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-316",
+      "id": "face_match",
+      "family": "FACE",
+      "title": "Face match",
+      "status": "skip",
+      "detail": "no face_match_distance or face crops",
+      "weight": 3.0,
+      "shadow": false,
+      "class": "critical",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-317",
+      "id": "selfie_pose",
+      "family": "FACE",
+      "title": "Head position",
+      "status": "pass",
+      "detail": "yaw=5.3 roll=-0.1",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-318",
+      "id": "frame_model",
+      "family": "FACE",
+      "title": "Face authenticity",
+      "status": "skip",
+      "detail": "no frame_model metrics or selfie JPEG",
+      "weight": 3.0,
+      "shadow": false,
+      "class": "critical",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-319",
+      "id": "head_streams_agree",
+      "family": "FACE",
+      "title": "Head angle",
+      "status": "pass",
+      "detail": "dyaw=6.4 dpitch=10.0 droll=0.3",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-320",
+      "id": "head_roll_vs_gravity",
+      "family": "FACE",
+      "title": "Head tilt",
+      "status": "pass",
+      "detail": "face_roll=-0.1 grav_roll=1.3",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-selfie-imu"
+      ]
+    },
+    {
+      "code": "SV-FACE-321",
+      "id": "head_turn_vs_gyro",
+      "family": "FACE",
+      "title": "Head turn",
+      "status": "skip",
+      "detail": "flow has no pose turn",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-selfie-imu"
+      ]
+    },
+    {
+      "code": "SV-FACE-322",
+      "id": "shutter_band",
+      "family": "FACE",
+      "title": "Illumination response",
+      "status": "skip",
+      "detail": "too few flash band frames n=1",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-323",
+      "id": "flash_edge_timing",
+      "family": "FACE",
+      "title": "Illumination timing",
+      "status": "pass",
+      "detail": "edges=1 frames=1",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-324",
+      "id": "flash_falloff",
+      "family": "FACE",
+      "title": "Light distribution",
+      "status": "skip",
+      "detail": "no flash falloff images",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-325",
+      "id": "rppg",
+      "family": "FACE",
+      "title": "Live-face signals",
+      "status": "skip",
+      "detail": "insufficient skin chroma series (<4s)",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-326",
+      "id": "face_repeat",
+      "family": "FACE",
+      "title": "Face history",
+      "status": "pass",
+      "detail": "new face digest=091f31dd7330",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-327",
+      "id": "rear_crosscheck",
+      "family": "FACE",
+      "title": "Second camera",
+      "status": "fail",
+      "detail": "rear camera detected face n=1 during selfie",
+      "weight": 3.0,
+      "shadow": false,
+      "class": "critical",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-328",
+      "id": "subject_stability",
+      "family": "FACE",
+      "title": "Subject stability",
+      "status": "skip",
+      "detail": "fewer than 2 subject embeddings/burst frames",
+      "weight": 3.0,
+      "shadow": false,
+      "class": "critical",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-329",
+      "id": "choreography",
+      "family": "FACE",
+      "title": "Capture pace",
+      "status": "pass",
+      "detail": "gaps_s=[46.2, 37.2]",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-330",
+      "id": "photometric_challenge",
+      "family": "FACE",
+      "title": "Light response",
+      "status": "skip",
+      "detail": "only 1 light witness(es) evaluated",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-331",
+      "id": "hand_tremor",
+      "family": "FACE",
+      "title": "Handheld phone",
+      "status": "pass",
+      "detail": "tremor std=0.0027",
+      "weight": 0.25,
+      "shadow": true,
+      "class": "shadow",
+      "evidence_ids": [
+        "ev-selfie-imu"
+      ]
+    },
+    {
+      "code": "SV-FACE-332",
+      "id": "imu_gravity",
+      "family": "FACE",
+      "title": "Motion sensor",
+      "status": "pass",
+      "detail": "selfie |a|=9.80 n=5",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-selfie-imu",
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis"
+      ]
+    },
+    {
+      "code": "SV-FACE-333",
+      "id": "acoustic_echo",
+      "family": "FACE",
+      "title": "Sound response",
+      "status": "skip",
+      "detail": "no audio echo telemetry",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-334",
+      "id": "imu_optical_flow",
+      "family": "FACE",
+      "title": "Camera motion",
+      "status": "skip",
+      "detail": "phone held still gyro_std=0.0005",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-selfie-imu"
+      ]
+    },
+    {
+      "code": "SV-FACE-335",
+      "id": "proof_of_capture",
+      "family": "FACE",
+      "title": "Live-capture confirmation",
+      "status": "pass",
+      "detail": "witnesses=4/2 (sensor, raw, light, motion)",
+      "weight": 3.0,
+      "shadow": false,
+      "class": "critical",
+      "evidence_ids": [
+        "ev-id_front-still_raw",
+        "ev-id_back-still_raw",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-336",
+      "id": "catchlight",
+      "family": "FACE",
+      "title": "Eye reflection",
+      "status": "skip",
+      "detail": "no catchlight telemetry",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-337",
+      "id": "gaze_pursuit",
+      "family": "FACE",
+      "title": "Following the dot",
+      "status": "skip",
+      "detail": "no gaze pursuit challenge",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-338",
+      "id": "media_replay",
+      "family": "FACE",
+      "title": "Replayed recording",
+      "status": "pass",
+      "detail": "all 15 media digests new",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-339",
+      "id": "sensor_reuse",
+      "family": "FACE",
+      "title": "Shared camera",
+      "status": "pass",
+      "detail": "sensor fingerprint unique",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-340",
+      "id": "encoder_cluster",
+      "family": "FACE",
+      "title": "Still source",
+      "status": "pass",
+      "detail": "still EXIF consistent with brand=Reference",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-FACE-341",
+      "id": "session_clock",
+      "family": "FACE",
+      "title": "One session clock",
+      "status": "pass",
+      "detail": "shared clock series=['imu', 'burst', 'capture_series', 'flow_series', 'head_series', 'chroma_series'] span=12.56s",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-selfie-imu"
+      ]
+    },
+    {
+      "code": "SV-FACE-342",
+      "id": "face_approach",
+      "family": "FACE",
+      "title": "Approach the camera",
+      "status": "skip",
+      "detail": "no approach gesture in flow",
+      "weight": 2.0,
+      "shadow": false,
+      "class": "standard",
+      "evidence_ids": [
+        "ev-selfie-still",
+        "ev-selfie-preview",
+        "ev-selfie-analysis",
+        "ev-selfie-still_raw"
+      ]
+    },
+    {
+      "code": "SV-INFO-501",
+      "id": "device_returning",
+      "family": "INFO",
+      "title": "Returning device",
+      "status": "skip",
+      "detail": "no device archive",
+      "weight": 0.25,
+      "shadow": true,
+      "class": "info",
+      "evidence_ids": []
+    },
+    {
+      "code": "SV-INFO-502",
+      "id": "attestation_keybox",
+      "family": "INFO",
+      "title": "Attestation key",
+      "status": "pass",
+      "detail": "attestation keybox 45b9e93e5fd4 unique",
+      "weight": 0.25,
+      "shadow": true,
+      "class": "info",
+      "evidence_ids": []
+    },
+    {
+      "code": "SV-INFO-503",
+      "id": "attestation_id_refused",
+      "family": "INFO",
+      "title": "Chip refused subject attestation",
+      "status": "skip",
+      "detail": "subject attestation not requested",
+      "weight": 0.25,
+      "shadow": true,
+      "class": "info",
+      "evidence_ids": []
+    },
+    {
+      "code": "SV-NFC-420",
+      "id": "nfc_chip",
+      "family": "NFC",
+      "title": "Chip read",
+      "status": "skip",
+      "detail": "NFC out of scope in v1",
+      "weight": 0.25,
+      "shadow": true,
+      "class": "nfc",
+      "evidence_ids": []
+    },
+    {
+      "code": "SV-NFC-421",
+      "id": "nfc_sod",
+      "family": "NFC",
+      "title": "Chip data",
+      "status": "skip",
+      "detail": "NFC out of scope in v1",
+      "weight": 0.25,
+      "shadow": true,
+      "class": "nfc",
+      "evidence_ids": []
+    },
+    {
+      "code": "SV-NFC-422",
+      "id": "nfc_chip_auth",
+      "family": "NFC",
+      "title": "Chip authenticity",
+      "status": "skip",
+      "detail": "NFC out of scope in v1",
+      "weight": 0.25,
+      "shadow": true,
+      "class": "nfc",
+      "evidence_ids": []
+    },
+    {
+      "code": "SV-NFC-423",
+      "id": "nfc_mrz",
+      "family": "NFC",
+      "title": "Chip vs document",
+      "status": "skip",
+      "detail": "NFC out of scope in v1",
+      "weight": 0.25,
+      "shadow": true,
+      "class": "nfc",
+      "evidence_ids": []
+    },
+    {
+      "code": "SV-NFC-424",
+      "id": "nfc_face",
+      "family": "NFC",
+      "title": "Chip vs selfie",
+      "status": "skip",
+      "detail": "NFC out of scope in v1",
+      "weight": 0.25,
+      "shadow": true,
+      "class": "nfc",
+      "evidence_ids": []
+    }
+  ],
+  "mode_toggles": [
+    {
+      "mode_id": "doc_selfie",
+      "title": "Document & Selfie",
+      "enabled": true,
+      "persisted_enabled": true,
+      "readback_verified": true,
+      "source": "default"
+    },
+    {
+      "mode_id": "selfie_only",
+      "title": "Selfie Only",
+      "enabled": true,
+      "persisted_enabled": true,
+      "readback_verified": true,
+      "source": "default"
+    }
+  ],
+  "custom_modes": [],
+  "telemetry": {
+    "step_count": 3,
+    "stream_count": 18,
+    "readable_stream_count": 15,
+    "thumbnail_count": 0,
+    "total_frames": 1371,
+    "total_drops": 0,
+    "drop_rate_pct": 0.0,
+    "median_analysis_fps": 21.09,
+    "fps_source": "analysis",
+    "median_sharpness_p75": 55.0,
+    "median_luma_mean": 110.36,
+    "exif_present_steps": 3,
+    "imu_total_samples": 15,
+    "burst_total_frames": 3,
+    "web_capture": false,
+    "per_step": [
+      {
+        "step": "id_front",
+        "facing": "BACK",
+        "stream_count": 6,
+        "frames": 317,
+        "drops": 0,
+        "analysis_fps": 20.19,
+        "fps_source": "analysis",
+        "imu_samples": 5,
+        "burst_frames": 1,
+        "exif_present": true,
+        "sharpness_p75": 55.0,
+        "luma_mean": 100.73
+      },
+      {
+        "step": "id_back",
+        "facing": "BACK",
+        "stream_count": 6,
+        "frames": 591,
+        "drops": 0,
+        "analysis_fps": 21.09,
+        "fps_source": "analysis",
+        "imu_samples": 5,
+        "burst_frames": 1,
+        "exif_present": true,
+        "sharpness_p75": 79.0,
+        "luma_mean": 110.36
+      },
+      {
+        "step": "selfie",
+        "facing": "FRONT",
+        "stream_count": 6,
+        "frames": 463,
+        "drops": 0,
+        "analysis_fps": 152.09,
+        "fps_source": "analysis",
+        "imu_samples": 5,
+        "burst_frames": 1,
+        "exif_present": true,
+        "sharpness_p75": 43.0,
+        "luma_mean": 120.91
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "evidence_id": "ev-id_front-preview",
+      "anchor": "#ev-id_front-preview",
+      "kind": "stream",
+      "step": "id_front",
+      "facing": "BACK",
+      "stream_id": "preview",
+      "label": "PreviewView",
+      "format": "IMPLEMENTATION_DEFINED",
+      "width": 1200,
+      "height": 1600,
+      "resolution": "1200x1600",
+      "fps": 3.91,
+      "frames": 38,
+      "drops": 0,
+      "sha8": "06f7d39d",
+      "readable": true,
+      "has_thumbnail": false,
+      "families": [
+        "CAM",
+        "DOC"
+      ],
+      "detail": "1200x1600 · IMPLEMENTATION_DEFINED · 3.91 fps · sha8 06f7d39d"
+    },
+    {
+      "evidence_id": "ev-id_front-analysis",
+      "anchor": "#ev-id_front-analysis",
+      "kind": "stream",
+      "step": "id_front",
+      "facing": "BACK",
+      "stream_id": "analysis",
+      "label": "ImageAnalysis YUV",
+      "format": "YUV_420_888",
+      "width": 640,
+      "height": 480,
+      "resolution": "640x480",
+      "fps": 20.19,
+      "frames": 275,
+      "drops": 0,
+      "sha8": "af581d17",
+      "readable": true,
+      "has_thumbnail": false,
+      "families": [
+        "CAM",
+        "DOC"
+      ],
+      "detail": "640x480 · YUV_420_888 · 20.19 fps · sha8 af581d17"
+    },
+    {
+      "evidence_id": "ev-id_front-still",
+      "anchor": "#ev-id_front-still",
+      "kind": "stream",
+      "step": "id_front",
+      "facing": "BACK",
+      "stream_id": "still",
+      "label": "ImageCapture JPEG",
+      "format": "JPEG",
+      "width": 4080,
+      "height": 3072,
+      "resolution": "4080x3072",
+      "fps": 0.0,
+      "frames": 1,
+      "drops": 0,
+      "sha8": "423fcc8a",
+      "readable": true,
+      "has_thumbnail": false,
+      "families": [
+        "CAM",
+        "DOC"
+      ],
+      "detail": "4080x3072 · JPEG · sha8 423fcc8a"
+    },
+    {
+      "evidence_id": "ev-id_front-still_raw",
+      "anchor": "#ev-id_front-still_raw",
+      "kind": "stream",
+      "step": "id_front",
+      "facing": "BACK",
+      "stream_id": "still_raw",
+      "label": "ImageCapture RAW",
+      "format": "RAW_SENSOR",
+      "width": 510,
+      "height": 384,
+      "resolution": "510x384",
+      "fps": 0.0,
+      "frames": 1,
+      "drops": 0,
+      "sha8": "c6dfaa50",
+      "readable": true,
+      "has_thumbnail": false,
+      "families": [
+        "CAM",
+        "DOC"
+      ],
+      "detail": "510x384 · RAW_SENSOR · sha8 c6dfaa50"
+    },
+    {
+      "evidence_id": "ev-id_front-postview",
+      "anchor": "#ev-id_front-postview",
+      "kind": "stream",
+      "step": "id_front",
+      "facing": "BACK",
+      "stream_id": "postview",
+      "label": "Postview",
+      "format": "JPEG",
+      "width": 0,
+      "height": 0,
+      "resolution": "",
+      "fps": 0.0,
+      "frames": 1,
+      "drops": 0,
+      "sha8": "--------",
+      "readable": false,
+      "has_thumbnail": false,
+      "families": [
+        "CAM",
+        "DOC"
+      ],
+      "detail": "JPEG · sha8 --------"
+    },
+    {
+      "evidence_id": "ev-id_front-video",
+      "anchor": "#ev-id_front-video",
+      "kind": "stream",
+      "step": "id_front",
+      "facing": "BACK",
+      "stream_id": "video",
+      "label": "VideoCapture",
+      "format": "PRIVATE",
+      "width": 480,
+      "height": 720,
+      "resolution": "480x720",
+      "fps": 0.0,
+      "frames": 1,
+      "drops": 0,
+      "sha8": "5b3977ea",
+      "readable": true,
+      "has_thumbnail": false,
+      "families": [
+        "CAM",
+        "DOC"
+      ],
+      "detail": "480x720 · PRIVATE · sha8 5b3977ea"
+    },
+    {
+      "evidence_id": "ev-id_front-exif",
+      "anchor": "#ev-id_front-exif",
+      "kind": "exif",
+      "step": "id_front",
+      "facing": "BACK",
+      "stream_id": "exif",
+      "label": "id_front EXIF metadata",
+      "format": "EXIF",
+      "width": null,
+      "height": null,
+      "resolution": "",
+      "fps": null,
+      "frames": null,
+      "drops": null,
+      "sha8": "",
+      "readable": true,
+      "has_thumbnail": false,
+      "families": [
+        "CAM"
+      ],
+      "detail": "Reference · ISO 146 · f/1.85"
+    },
+    {
+      "evidence_id": "ev-id_front-imu",
+      "anchor": "#ev-id_front-imu",
+      "kind": "imu",
+      "step": "id_front",
+      "facing": "BACK",
+      "stream_id": "imu",
+      "label": "id_front IMU motion samples",
+      "format": "IMU",
+      "width": null,
+      "height": null,
+      "resolution": "",
+      "fps": null,
+      "frames": 5,
+      "drops": 0,
+      "sha8": "",
+      "readable": true,
+      "has_thumbnail": false,
+      "families": [
+        "CAM"
+      ],
+      "detail": "5 samples"
+    },
+    {
+      "evidence_id": "ev-id_front-ocr",
+      "anchor": "#ev-id_front-ocr",
+      "kind": "ocr",
+      "step": "id_front",
+      "facing": "BACK",
+      "stream_id": "ocr",
+      "label": "id_front OCR extraction",
+      "format": "OCR",
+      "width": null,
+      "height": null,
+      "resolution": "",
+      "fps": null,
+      "frames": null,
+      "drops": null,
+      "sha8": "",
+      "readable": true,
+      "has_thumbnail": false,
+      "families": [
+        "DOC"
+      ],
+      "detail": "154 chars"
+    },
+    {
+      "evidence_id": "ev-id_back-preview",
+      "anchor": "#ev-id_back-preview",
+      "kind": "stream",
+      "step": "id_back",
+      "facing": "BACK",
+      "stream_id": "preview",
+      "label": "PreviewView",
+      "format": "IMPLEMENTATION_DEFINED",
+      "width": 1200,
+      "height": 1600,
+      "resolution": "1200x1600",
+      "fps": 3.24,
+      "frames": 87,
+      "drops": 0,
+      "sha8": "c828b308",
+      "readable": true,
+      "has_thumbnail": false,
+      "families": [
+        "CAM",
+        "DOC"
+      ],
+      "detail": "1200x1600 · IMPLEMENTATION_DEFINED · 3.24 fps · sha8 c828b308"
+    },
+    {
+      "evidence_id": "ev-id_back-analysis",
+      "anchor": "#ev-id_back-analysis",
+      "kind": "stream",
+      "step": "id_back",
+      "facing": "BACK",
+      "stream_id": "analysis",
+      "label": "ImageAnalysis YUV",
+      "format": "YUV_420_888",
+      "width": 640,
+      "height": 480,
+      "resolution": "640x480",
+      "fps": 21.09,
+      "frames": 496,
+      "drops": 0,
+      "sha8": "1a1191ee",
+      "readable": true,
+      "has_thumbnail": false,
+      "families": [
+        "CAM",
+        "DOC"
+      ],
+      "detail": "640x480 · YUV_420_888 · 21.09 fps · sha8 1a1191ee"
+    },
+    {
+      "evidence_id": "ev-id_back-still",
+      "anchor": "#ev-id_back-still",
+      "kind": "stream",
+      "step": "id_back",
+      "facing": "BACK",
+      "stream_id": "still",
+      "label": "ImageCapture JPEG",
+      "format": "JPEG",
+      "width": 4080,
+      "height": 3072,
+      "resolution": "4080x3072",
+      "fps": 0.28,
+      "frames": 3,
+      "drops": 0,
+      "sha8": "95c1df94",
+      "readable": true,
+      "has_thumbnail": false,
+      "families": [
+        "CAM",
+        "DOC"
+      ],
+      "detail": "4080x3072 · JPEG · 0.28 fps · sha8 95c1df94"
+    },
+    {
+      "evidence_id": "ev-id_back-still_raw",
+      "anchor": "#ev-id_back-still_raw",
+      "kind": "stream",
+      "step": "id_back",
+      "facing": "BACK",
+      "stream_id": "still_raw",
+      "label": "ImageCapture RAW",
+      "format": "RAW_SENSOR",
+      "width": 510,
+      "height": 384,
+      "resolution": "510x384",
+      "fps": 0.23,
+      "frames": 3,
+      "drops": 0,
+      "sha8": "aca091cf",
+      "readable": true,
+      "has_thumbnail": false,
+      "families": [
+        "CAM",
+        "DOC"
+      ],
+      "detail": "510x384 · RAW_SENSOR · 0.23 fps · sha8 aca091cf"
+    },
+    {
+      "evidence_id": "ev-id_back-postview",
+      "anchor": "#ev-id_back-postview",
+      "kind": "stream",
+      "step": "id_back",
+      "facing": "BACK",
+      "stream_id": "postview",
+      "label": "Postview",
+      "format": "JPEG",
+      "width": 0,
+      "height": 0,
+      "resolution": "",
+      "fps": 0.0,
+      "frames": 1,
+      "drops": 0,
+      "sha8": "--------",
+      "readable": false,
+      "has_thumbnail": false,
+      "families": [
+        "CAM",
+        "DOC"
+      ],
+      "detail": "JPEG · sha8 --------"
+    },
+    {
+      "evidence_id": "ev-id_back-video",
+      "anchor": "#ev-id_back-video",
+      "kind": "stream",
+      "step": "id_back",
+      "facing": "BACK",
+      "stream_id": "video",
+      "label": "VideoCapture",
+      "format": "PRIVATE",
+      "width": 480,
+      "height": 720,
+      "resolution": "480x720",
+      "fps": 0.0,
+      "frames": 1,
+      "drops": 0,
+      "sha8": "b4f05e5f",
+      "readable": true,
+      "has_thumbnail": false,
+      "families": [
+        "CAM",
+        "DOC"
+      ],
+      "detail": "480x720 · PRIVATE · sha8 b4f05e5f"
+    },
+    {
+      "evidence_id": "ev-id_back-exif",
+      "anchor": "#ev-id_back-exif",
+      "kind": "exif",
+      "step": "id_back",
+      "facing": "BACK",
+      "stream_id": "exif",
+      "label": "id_back EXIF metadata",
+      "format": "EXIF",
+      "width": null,
+      "height": null,
+      "resolution": "",
+      "fps": null,
+      "frames": null,
+      "drops": null,
+      "sha8": "",
+      "readable": true,
+      "has_thumbnail": false,
+      "families": [
+        "CAM"
+      ],
+      "detail": "Reference · ISO 141 · f/1.85"
+    },
+    {
+      "evidence_id": "ev-id_back-imu",
+      "anchor": "#ev-id_back-imu",
+      "kind": "imu",
+      "step": "id_back",
+      "facing": "BACK",
+      "stream_id": "imu",
+      "label": "id_back IMU motion samples",
+      "format": "IMU",
+      "width": null,
+      "height": null,
+      "resolution": "",
+      "fps": null,
+      "frames": 5,
+      "drops": 0,
+      "sha8": "",
+      "readable": true,
+      "has_thumbnail": false,
+      "families": [
+        "CAM"
+      ],
+      "detail": "5 samples"
+    },
+    {
+      "evidence_id": "ev-id_back-ocr",
+      "anchor": "#ev-id_back-ocr",
+      "kind": "ocr",
+      "step": "id_back",
+      "facing": "BACK",
+      "stream_id": "ocr",
+      "label": "id_back OCR extraction",
+      "format": "OCR",
+      "width": null,
+      "height": null,
+      "resolution": "",
+      "fps": null,
+      "frames": null,
+      "drops": null,
+      "sha8": "",
+      "readable": true,
+      "has_thumbnail": false,
+      "families": [
+        "DOC"
+      ],
+      "detail": "154 chars"
+    },
+    {
+      "evidence_id": "ev-id_back-barcodes",
+      "anchor": "#ev-id_back-barcodes",
+      "kind": "barcode",
+      "step": "id_back",
+      "facing": "BACK",
+      "stream_id": "barcodes",
+      "label": "id_back barcode scan",
+      "format": "BARCODE",
+      "width": null,
+      "height": null,
+      "resolution": "",
+      "fps": null,
+      "frames": 1,
+      "drops": 0,
+      "sha8": "",
+      "readable": true,
+      "has_thumbnail": false,
+      "families": [
+        "DOC"
+      ],
+      "detail": "1 barcode(s)"
+    },
+    {
+      "evidence_id": "ev-selfie-preview",
+      "anchor": "#ev-selfie-preview",
+      "kind": "stream",
+      "step": "selfie",
+      "facing": "FRONT",
+      "stream_id": "preview",
+      "label": "PreviewView",
+      "format": "IMPLEMENTATION_DEFINED",
+      "width": 1200,
+      "height": 1600,
+      "resolution": "1200x1600",
+      "fps": 3.85,
+      "frames": 57,
+      "drops": 0,
+      "sha8": "13a881af",
+      "readable": true,
+      "has_thumbnail": false,
+      "families": [
+        "CAM",
+        "FACE"
+      ],
+      "detail": "1200x1600 · IMPLEMENTATION_DEFINED · 3.85 fps · sha8 13a881af"
+    },
+    {
+      "evidence_id": "ev-selfie-analysis",
+      "anchor": "#ev-selfie-analysis",
+      "kind": "stream",
+      "step": "selfie",
+      "facing": "FRONT",
+      "stream_id": "analysis",
+      "label": "ImageAnalysis YUV",
+      "format": "YUV_420_888",
+      "width": 640,
+      "height": 480,
+      "resolution": "640x480",
+      "fps": 152.09,
+      "frames": 402,
+      "drops": 0,
+      "sha8": "57855199",
+      "readable": true,
+      "has_thumbnail": false,
+      "families": [
+        "CAM",
+        "FACE"
+      ],
+      "detail": "640x480 · YUV_420_888 · 152.09 fps · sha8 57855199"
+    },
+    {
+      "evidence_id": "ev-selfie-still",
+      "anchor": "#ev-selfie-still",
+      "kind": "stream",
+      "step": "selfie",
+      "facing": "FRONT",
+      "stream_id": "still",
+      "label": "ImageCapture JPEG",
+      "format": "JPEG",
+      "width": 3440,
+      "height": 2448,
+      "resolution": "3440x2448",
+      "fps": 0.0,
+      "frames": 1,
+      "drops": 0,
+      "sha8": "091f31dd",
+      "readable": true,
+      "has_thumbnail": false,
+      "families": [
+        "CAM",
+        "FACE"
+      ],
+      "detail": "3440x2448 · JPEG · sha8 091f31dd"
+    },
+    {
+      "evidence_id": "ev-selfie-still_raw",
+      "anchor": "#ev-selfie-still_raw",
+      "kind": "stream",
+      "step": "selfie",
+      "facing": "FRONT",
+      "stream_id": "still_raw",
+      "label": "ImageCapture RAW",
+      "format": "RAW_SENSOR",
+      "width": 573,
+      "height": 408,
+      "resolution": "573x408",
+      "fps": 0.0,
+      "frames": 1,
+      "drops": 0,
+      "sha8": "0b7ca808",
+      "readable": true,
+      "has_thumbnail": false,
+      "families": [
+        "CAM",
+        "FACE"
+      ],
+      "detail": "573x408 · RAW_SENSOR · sha8 0b7ca808"
+    },
+    {
+      "evidence_id": "ev-selfie-postview",
+      "anchor": "#ev-selfie-postview",
+      "kind": "stream",
+      "step": "selfie",
+      "facing": "FRONT",
+      "stream_id": "postview",
+      "label": "Postview",
+      "format": "JPEG",
+      "width": 0,
+      "height": 0,
+      "resolution": "",
+      "fps": 0.0,
+      "frames": 1,
+      "drops": 0,
+      "sha8": "--------",
+      "readable": false,
+      "has_thumbnail": false,
+      "families": [
+        "CAM",
+        "FACE"
+      ],
+      "detail": "JPEG · sha8 --------"
+    },
+    {
+      "evidence_id": "ev-selfie-video",
+      "anchor": "#ev-selfie-video",
+      "kind": "stream",
+      "step": "selfie",
+      "facing": "FRONT",
+      "stream_id": "video",
+      "label": "VideoCapture",
+      "format": "PRIVATE",
+      "width": 480,
+      "height": 720,
+      "resolution": "480x720",
+      "fps": 0.0,
+      "frames": 1,
+      "drops": 0,
+      "sha8": "06ac6e5f",
+      "readable": true,
+      "has_thumbnail": false,
+      "families": [
+        "CAM",
+        "FACE"
+      ],
+      "detail": "480x720 · PRIVATE · sha8 06ac6e5f"
+    },
+    {
+      "evidence_id": "ev-selfie-exif",
+      "anchor": "#ev-selfie-exif",
+      "kind": "exif",
+      "step": "selfie",
+      "facing": "FRONT",
+      "stream_id": "exif",
+      "label": "selfie EXIF metadata",
+      "format": "EXIF",
+      "width": null,
+      "height": null,
+      "resolution": "",
+      "fps": null,
+      "frames": null,
+      "drops": null,
+      "sha8": "",
+      "readable": true,
+      "has_thumbnail": false,
+      "families": [
+        "CAM"
+      ],
+      "detail": "Reference · ISO 77 · f/2.2"
+    },
+    {
+      "evidence_id": "ev-selfie-imu",
+      "anchor": "#ev-selfie-imu",
+      "kind": "imu",
+      "step": "selfie",
+      "facing": "FRONT",
+      "stream_id": "imu",
+      "label": "selfie IMU motion samples",
+      "format": "IMU",
+      "width": null,
+      "height": null,
+      "resolution": "",
+      "fps": null,
+      "frames": 5,
+      "drops": 0,
+      "sha8": "",
+      "readable": true,
+      "has_thumbnail": false,
+      "families": [
+        "CAM",
+        "FACE"
+      ],
+      "detail": "5 samples"
+    }
+  ],
+  "capture": {
+    "session_id": "sample-session-0001",
+    "flow": "DOCS_SELFIE",
+    "doc_type": "DRIVER_LICENSE",
+    "challenge_id": "sample-challenge-0001",
+    "schema_version": "1.0.0"
+  },
+  "ai_digest": {
+    "schema_version": "2.0.0",
+    "report_type": "ai_digest",
+    "harness": "SpecterScope",
+    "triage_priority": "P0_BLOCKER",
+    "session_id": "sample-session-0001",
+    "flow": "DOCS_SELFIE",
+    "doc_type": "DRIVER_LICENSE",
+    "suite": "doc_selfie",
+    "verdict": "FAILED",
+    "result_code": "SV-FAIL-020",
+    "risk": 100,
+    "assurance": "partial",
+    "totals": {
+      "applicable": 157,
+      "evaluated": 91,
+      "passed": 78,
+      "warned": 0,
+      "failed": 10,
+      "errored": 0,
+      "skipped": 66
+    },
+    "sections": {
+      "APP": {
+        "status": "fail",
+        "pass": 12,
+        "warn": 0,
+        "fail": 1,
+        "skip": 14,
+        "error": 0,
+        "total": 27,
+        "evidence_count": 0
+      },
+      "CAM": {
+        "status": "fail",
+        "pass": 30,
+        "warn": 0,
+        "fail": 8,
+        "skip": 11,
+        "error": 0,
+        "total": 49,
+        "evidence_count": 24
+      },
+      "DOC": {
+        "status": "pass",
+        "pass": 18,
+        "warn": 0,
+        "fail": 0,
+        "skip": 13,
+        "error": 0,
+        "total": 31,
+        "evidence_count": 15
+      },
+      "FACE": {
+        "status": "fail",
+        "pass": 17,
+        "warn": 0,
+        "fail": 4,
+        "skip": 21,
+        "error": 0,
+        "total": 42,
+        "evidence_count": 7
+      },
+      "INFO": {
+        "status": "pass",
+        "pass": 1,
+        "warn": 0,
+        "fail": 0,
+        "skip": 2,
+        "error": 0,
+        "total": 3,
+        "evidence_count": 0
+      },
+      "NFC": {
+        "status": "skip",
+        "pass": 0,
+        "warn": 0,
+        "fail": 0,
+        "skip": 5,
+        "error": 0,
+        "total": 5,
+        "evidence_count": 0
+      }
+    },
+    "top_findings": [
+      {
+        "code": "SV-APP-107",
+        "family": "APP",
+        "class": "critical",
+        "status": "fail",
+        "shadow": false,
+        "score": 100,
+        "title": "Screen input",
+        "detail": "device_class=1 (non-physical/synthetic input)",
+        "rule": "touch events physical: device_class == 0, direct source, device_ids [-1], plausible pressure/radius.",
+        "inputs": "automation.touch",
+        "hint": "Perform the steps by hand, without helper tools.",
+        "evidence_ids": [
+          "ev-id_front-still",
+          "ev-id_back-still",
+          "ev-selfie-still"
+        ],
+        "metrics": {}
+      },
+      {
+        "code": "SV-CAM-201",
+        "family": "CAM",
+        "class": "critical",
+        "status": "fail",
+        "shadow": false,
+        "score": 100,
+        "title": "Camera streams",
+        "detail": "id_front clusters=2 leak=['still'] maxMAD=28.9; id_back clusters=2 leak=['still'] maxMAD=36.0; selfie clusters=2 leak=['still'] maxMAD=33.6",
+        "rule": "cluster streams by 64x64 luma (MAD <= 4); fail if >1 cluster or leak streams.",
+        "inputs": "steps[].streams, divergence",
+        "hint": "Do not use other camera apps during the check.",
+        "evidence_ids": [
+          "ev-id_front-still",
+          "ev-id_front-preview",
+          "ev-id_front-analysis",
+          "ev-id_front-still_raw"
+        ],
+        "metrics": {}
+      },
+      {
+        "code": "SV-CAM-213",
+        "family": "CAM",
+        "class": "standard",
+        "status": "fail",
+        "shadow": false,
+        "score": 100,
+        "title": "Capture time",
+        "detail": "id_front dt=2026:01:01 00:00:00 diff=30823011.0s; id_back dt=2026:01:01 00:00:00 diff=30823057.2s; selfie dt=2026:01:01 00:00:00 diff=30823094.5s",
+        "rule": "EXIF datetime within 5 s of captured_at_ms.",
+        "inputs": "exif, captured_at_ms",
+        "hint": "Check the device date and time and retry.",
+        "evidence_ids": [
+          "ev-id_front-exif",
+          "ev-id_back-exif",
+          "ev-selfie-exif",
+          "ev-id_front-still"
+        ],
+        "metrics": {}
+      },
+      {
+        "code": "SV-CAM-223",
+        "family": "CAM",
+        "class": "critical",
+        "status": "fail",
+        "shadow": false,
+        "score": 100,
+        "title": "Image geometry",
+        "detail": "id_front still 4080x3072 != src 3072x4080; id_front still_container.original=false (4080x3072); id_back still 4080x3072 != src 3072x4080; id_back still_container.original=false (4080x3072); selfie still 3440x2448 != src 2448x3440",
+        "rule": "still dimensions == configured capture dimensions (within 1%).",
+        "inputs": "streams, still_container",
+        "hint": "Retake the picture with the stock camera.",
+        "evidence_ids": [
+          "ev-id_front-still",
+          "ev-id_front-preview",
+          "ev-id_front-analysis",
+          "ev-id_front-still_raw"
+        ],
+        "metrics": {}
+      },
+      {
+        "code": "SV-CAM-238",
+        "family": "CAM",
+        "class": "critical",
+        "status": "fail",
+        "shadow": false,
+        "score": 100,
+        "title": "Frame pose",
+        "detail": "id_front exif_orient=1 still_rot=0 sensor_rot=90; id_back exif_orient=1 still_rot=0 sensor_rot=90; selfie exif_orient=1 still_rot=0 sensor_rot=270",
+        "rule": "still orientation tag matches sensor orientation; buffer not pre-rotated.",
+        "inputs": "exif.orientation, streams[].rotation_degrees, sensor_info",
+        "hint": "Retake with the stock camera — the frame should arrive the way the sensor delivers it.",
+        "evidence_ids": [
+          "ev-id_front-exif",
+          "ev-id_back-exif",
+          "ev-selfie-exif",
+          "ev-id_front-still"
+        ],
+        "metrics": {}
+      },
+      {
+        "code": "SV-CAM-248",
+        "family": "CAM",
+        "class": "critical",
+        "status": "fail",
+        "shadow": false,
+        "score": 100,
+        "title": "Face scale in buffers",
+        "detail": "id_front stream_scale={'preview': 1.0, 'analysis': 1.0, 'still': 1.77, 'video': 0.89}; selfie stream_scale={'preview': 1.0, 'analysis': 1.0, 'still': 1.87, 'video': 0.89}",
+        "rule": "face size relative to frame agrees across buffers (ratio 0.8-1.25).",
+        "inputs": "faces_mlkit, streams",
+        "hint": "Run the check from your own phone with its stock camera, without substituting the video feed.",
+        "evidence_ids": [
+          "ev-id_front-still",
+          "ev-id_front-preview",
+          "ev-id_front-analysis",
+          "ev-id_front-still_raw"
+        ],
+        "metrics": {}
+      },
+      {
+        "code": "SV-FACE-301",
+        "family": "FACE",
+        "class": "critical",
+        "status": "fail",
+        "shadow": false,
+        "score": 99,
+        "title": "Device motion",
+        "detail": "selfie gyro_std=0.0003 accel_std=0.0014",
+        "rule": "gyro/accel std above threshold (gyro std >= 0.02 rad/s, accel std >= 0.05 m/s^2).",
+        "inputs": "imu",
+        "hint": "Hold the phone in your hands, not on a stand.",
+        "evidence_ids": [
+          "ev-selfie-imu",
+          "ev-selfie-still",
+          "ev-selfie-preview",
+          "ev-selfie-analysis"
+        ],
+        "metrics": {}
+      },
+      {
+        "code": "SV-FACE-327",
+        "family": "FACE",
+        "class": "critical",
+        "status": "fail",
+        "shadow": false,
+        "score": 95,
+        "title": "Second camera",
+        "detail": "rear camera detected face n=1 during selfie",
+        "rule": "rear frame at selfie shows different scene (MAD >= 15; not same face).",
+        "inputs": "steps (rear frame)",
+        "hint": "Take the selfie with the phone's own camera without covering the rear lens.",
+        "evidence_ids": [
+          "ev-selfie-still",
+          "ev-selfie-preview",
+          "ev-selfie-analysis",
+          "ev-selfie-still_raw"
+        ],
+        "metrics": {}
+      },
+      {
+        "code": "SV-CAM-203",
+        "family": "CAM",
+        "class": "critical",
+        "status": "fail",
+        "shadow": false,
+        "score": 93,
+        "title": "Still vs stream",
+        "detail": "id_front mad=28.9 (rot=90); id_back mad=36.0 (rot=90); selfie mad=33.6 (rot=90)",
+        "rule": "MAD(still luma64, analysis luma64) <= 12 pass; 12-20 warn; >20 fail.",
+        "inputs": "streams",
+        "hint": "Hold the device still at the moment of capture.",
+        "evidence_ids": [
+          "ev-id_front-still",
+          "ev-id_front-preview",
+          "ev-id_front-analysis",
+          "ev-id_front-still_raw"
+        ],
+        "metrics": {
+          "max_mad": 35.98
+        }
+      },
+      {
+        "code": "SV-FACE-307",
+        "family": "FACE",
+        "class": "standard",
+        "status": "fail",
+        "shadow": false,
+        "score": 90,
+        "title": "Face motion",
+        "detail": "selfie cap_seen=0.00 head_seen=1.00 (no ISP face trajectory)",
+        "rule": "face centre tracks optical flow over step (corr >= 0.5).",
+        "inputs": "flow_series, capture_series, faces_mlkit",
+        "hint": "Move smoothly, not abruptly.",
+        "evidence_ids": [
+          "ev-selfie-still",
+          "ev-selfie-preview",
+          "ev-selfie-analysis",
+          "ev-selfie-still_raw"
+        ],
+        "metrics": {}
+      }
+    ],
+    "actionable_count": 10,
+    "telemetry": {
+      "step_count": 3,
+      "stream_count": 18,
+      "total_frames": 1371,
+      "total_drops": 0,
+      "drop_rate_pct": 0.0,
+      "median_analysis_fps": 21.09,
+      "fps_source": "analysis",
+      "median_sharpness_p75": 55.0,
+      "imu_total_samples": 15
+    },
+    "evidence_manifest": [
+      {
+        "evidence_id": "ev-id_front-preview",
+        "kind": "stream",
+        "step": "id_front",
+        "stream_id": "preview",
+        "resolution": "1200x1600",
+        "sha8": "06f7d39d",
+        "has_thumbnail": false
+      },
+      {
+        "evidence_id": "ev-id_front-analysis",
+        "kind": "stream",
+        "step": "id_front",
+        "stream_id": "analysis",
+        "resolution": "640x480",
+        "sha8": "af581d17",
+        "has_thumbnail": false
+      },
+      {
+        "evidence_id": "ev-id_front-still",
+        "kind": "stream",
+        "step": "id_front",
+        "stream_id": "still",
+        "resolution": "4080x3072",
+        "sha8": "423fcc8a",
+        "has_thumbnail": false
+      },
+      {
+        "evidence_id": "ev-id_front-still_raw",
+        "kind": "stream",
+        "step": "id_front",
+        "stream_id": "still_raw",
+        "resolution": "510x384",
+        "sha8": "c6dfaa50",
+        "has_thumbnail": false
+      },
+      {
+        "evidence_id": "ev-id_front-postview",
+        "kind": "stream",
+        "step": "id_front",
+        "stream_id": "postview",
+        "resolution": "",
+        "sha8": "--------",
+        "has_thumbnail": false
+      },
+      {
+        "evidence_id": "ev-id_front-video",
+        "kind": "stream",
+        "step": "id_front",
+        "stream_id": "video",
+        "resolution": "480x720",
+        "sha8": "5b3977ea",
+        "has_thumbnail": false
+      },
+      {
+        "evidence_id": "ev-id_front-exif",
+        "kind": "exif",
+        "step": "id_front",
+        "stream_id": "exif",
+        "resolution": "",
+        "sha8": "",
+        "has_thumbnail": false
+      },
+      {
+        "evidence_id": "ev-id_front-imu",
+        "kind": "imu",
+        "step": "id_front",
+        "stream_id": "imu",
+        "resolution": "",
+        "sha8": "",
+        "has_thumbnail": false
+      },
+      {
+        "evidence_id": "ev-id_front-ocr",
+        "kind": "ocr",
+        "step": "id_front",
+        "stream_id": "ocr",
+        "resolution": "",
+        "sha8": "",
+        "has_thumbnail": false
+      },
+      {
+        "evidence_id": "ev-id_back-preview",
+        "kind": "stream",
+        "step": "id_back",
+        "stream_id": "preview",
+        "resolution": "1200x1600",
+        "sha8": "c828b308",
+        "has_thumbnail": false
+      },
+      {
+        "evidence_id": "ev-id_back-analysis",
+        "kind": "stream",
+        "step": "id_back",
+        "stream_id": "analysis",
+        "resolution": "640x480",
+        "sha8": "1a1191ee",
+        "has_thumbnail": false
+      },
+      {
+        "evidence_id": "ev-id_back-still",
+        "kind": "stream",
+        "step": "id_back",
+        "stream_id": "still",
+        "resolution": "4080x3072",
+        "sha8": "95c1df94",
+        "has_thumbnail": false
+      },
+      {
+        "evidence_id": "ev-id_back-still_raw",
+        "kind": "stream",
+        "step": "id_back",
+        "stream_id": "still_raw",
+        "resolution": "510x384",
+        "sha8": "aca091cf",
+        "has_thumbnail": false
+      },
+      {
+        "evidence_id": "ev-id_back-postview",
+        "kind": "stream",
+        "step": "id_back",
+        "stream_id": "postview",
+        "resolution": "",
+        "sha8": "--------",
+        "has_thumbnail": false
+      },
+      {
+        "evidence_id": "ev-id_back-video",
+        "kind": "stream",
+        "step": "id_back",
+        "stream_id": "video",
+        "resolution": "480x720",
+        "sha8": "b4f05e5f",
+        "has_thumbnail": false
+      },
+      {
+        "evidence_id": "ev-id_back-exif",
+        "kind": "exif",
+        "step": "id_back",
+        "stream_id": "exif",
+        "resolution": "",
+        "sha8": "",
+        "has_thumbnail": false
+      },
+      {
+        "evidence_id": "ev-id_back-imu",
+        "kind": "imu",
+        "step": "id_back",
+        "stream_id": "imu",
+        "resolution": "",
+        "sha8": "",
+        "has_thumbnail": false
+      },
+      {
+        "evidence_id": "ev-id_back-ocr",
+        "kind": "ocr",
+        "step": "id_back",
+        "stream_id": "ocr",
+        "resolution": "",
+        "sha8": "",
+        "has_thumbnail": false
+      },
+      {
+        "evidence_id": "ev-id_back-barcodes",
+        "kind": "barcode",
+        "step": "id_back",
+        "stream_id": "barcodes",
+        "resolution": "",
+        "sha8": "",
+        "has_thumbnail": false
+      },
+      {
+        "evidence_id": "ev-selfie-preview",
+        "kind": "stream",
+        "step": "selfie",
+        "stream_id": "preview",
+        "resolution": "1200x1600",
+        "sha8": "13a881af",
+        "has_thumbnail": false
+      },
+      {
+        "evidence_id": "ev-selfie-analysis",
+        "kind": "stream",
+        "step": "selfie",
+        "stream_id": "analysis",
+        "resolution": "640x480",
+        "sha8": "57855199",
+        "has_thumbnail": false
+      },
+      {
+        "evidence_id": "ev-selfie-still",
+        "kind": "stream",
+        "step": "selfie",
+        "stream_id": "still",
+        "resolution": "3440x2448",
+        "sha8": "091f31dd",
+        "has_thumbnail": false
+      },
+      {
+        "evidence_id": "ev-selfie-still_raw",
+        "kind": "stream",
+        "step": "selfie",
+        "stream_id": "still_raw",
+        "resolution": "573x408",
+        "sha8": "0b7ca808",
+        "has_thumbnail": false
+      },
+      {
+        "evidence_id": "ev-selfie-postview",
+        "kind": "stream",
+        "step": "selfie",
+        "stream_id": "postview",
+        "resolution": "",
+        "sha8": "--------",
+        "has_thumbnail": false
+      },
+      {
+        "evidence_id": "ev-selfie-video",
+        "kind": "stream",
+        "step": "selfie",
+        "stream_id": "video",
+        "resolution": "480x720",
+        "sha8": "06ac6e5f",
+        "has_thumbnail": false
+      },
+      {
+        "evidence_id": "ev-selfie-exif",
+        "kind": "exif",
+        "step": "selfie",
+        "stream_id": "exif",
+        "resolution": "",
+        "sha8": "",
+        "has_thumbnail": false
+      },
+      {
+        "evidence_id": "ev-selfie-imu",
+        "kind": "imu",
+        "step": "selfie",
+        "stream_id": "imu",
+        "resolution": "",
+        "sha8": "",
+        "has_thumbnail": false
+      }
+    ]
+  }
+}

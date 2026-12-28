@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'"/>
+<title>SpecterScope &middot; Capture Comparison Report</title>
+<style>
+  :root {
+    --bg: #0b0c10;
+    --surface: #121318;
+    --surface-elev: #181a22;
+    --surface-head: #0f1015;
+    --border: #232632;
+    --border-strong: #363b4d;
+    --text: #f3f5f8;
+    --text-sec: #a9b2c3;
+    --text-dim: #848ea3;
+    --accent: #ffd54a;
+    --accent-dim: #262216;
+    --accent-bd: #5e4f1e;
+    --code-fg: #dce3ee;
+    --code-bg: #181b24;
+    --pass-fg: #5eead4; --pass-bg: #0d2420; --pass-bd: #1b5248; --pass-bar: #22c55e;
+    --fail-fg: #fca5a5; --fail-bg: #2a1216; --fail-bd: #6b252f; --fail-bar: #ef4444;
+    --warn-fg: #fde047; --warn-bg: #281f0b; --warn-bd: #664c14; --warn-bar: #f59e0b;
+    --skip-fg: #cbd5e1; --skip-bg: #1a1e28; --skip-bd: #343b4d; --skip-bar: #4f596e;
+  }
+  * { box-sizing: border-box; }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-block-start: 64px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scrollbar-color: var(--border-strong) var(--bg);
+    scrollbar-width: thin;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+  }
+  ::selection { background: rgba(255, 213, 74, 0.28); color: #ffffff; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0 0 64px;
+    font-size: 0.91rem;
+    line-height: 1.5;
+    overflow-x: clip;
+  }
+  a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--border-strong); transition: color 120ms ease-out, border-color 120ms ease-out; }
+  @media (hover: hover) {
+    a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  .skip-link {
+    position: absolute; left: -9999px; top: 8px;
+    background: #ffd54a; color: #121318; border: none;
+    padding: 8px 14px; font-weight: 700; border-radius: 2px; z-index: 200;
+  }
+  .skip-link:focus { left: 16px; color: #121318; background: #ffd54a; }
+  @media (hover: hover) {
+    .skip-link:hover { color: #121318; background: #ffe073; border-bottom: none; }
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 90;
+    background: var(--surface-head);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1360px; margin: 0 auto; padding: 9px 24px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px;
+  }
+  .nav-brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 750; font-size: 0.95rem; letter-spacing: -0.015em;
+    color: var(--text); border-bottom: none;
+  }
+  .nav-brand .brand-logo { width: 28px; height: 28px; flex-shrink: 0; }
+  .schema-pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.7rem; color: var(--accent);
+    background: var(--accent-dim); border: 1px solid var(--accent-bd);
+    padding: 2px 7px; border-radius: 2px; font-weight: 650; letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 2px; min-width: 0; }
+  .nav-links a {
+    color: var(--text-sec); border-bottom: none;
+    font-size: 0.8rem; font-weight: 600;
+    padding: 5px 10px; border-radius: 2px; border: 1px solid transparent;
+    transition: background-color 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out;
+  }
+  @media (hover: hover) {
+    .nav-links a:hover { color: var(--text); background: var(--surface-elev); border-color: var(--border); }
+  }
+  .container { max-width: 1360px; width: 100%; margin: 0 auto; padding: 24px 24px 0; }
+  section { scroll-margin-block-start: 70px; margin-top: 34px; max-width: 100%; }
+  .summary-band {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--accent);
+    border-radius: 0;
+    overflow: hidden;
+    max-width: 100%;
+  }
+  .summary-top {
+    padding: 20px 24px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px 24px;
+  }
+  .title-block { display: flex; align-items: flex-start; gap: 14px; flex: 1 1 560px; min-width: 0; }
+  .title-block > div { min-width: 0; flex: 1 1 auto; }
+  .title-block .brand-logo { width: 46px; height: 46px; flex-shrink: 0; margin-top: 2px; }
+  h1 {
+    margin: 0; font-size: 1.7rem; font-weight: 750;
+    letter-spacing: -0.025em; line-height: 1.18; text-wrap: balance; overflow-wrap: break-word;
+  }
+  .meta-line {
+    color: var(--text-sec); font-size: 0.82rem; margin-top: 8px;
+    display: flex; flex-wrap: wrap; gap: 6px 14px; min-width: 0;
+  }
+  .meta-line > span { display: inline-flex; align-items: center; gap: 5px; min-width: 0; overflow-wrap: anywhere; }
+  h2 {
+    font-size: 1.08rem; font-weight: 700; letter-spacing: -0.015em;
+    margin: 0 0 12px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px;
+    text-wrap: balance;
+  }
+  h3 {
+    font-size: 0.94rem; font-weight: 700; margin: 24px 0 8px;
+    color: var(--text); display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 8px;
+  }
+  .section-note { font-size: 0.8rem; font-weight: 500; color: var(--text-dim); }
+  .verdict-box { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+  .verdict {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 8px 16px; border-radius: 2px;
+    font-weight: 750; font-size: 0.96rem; letter-spacing: 0.05em;
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .verdict-passed, .verdict-improved { background: var(--pass-bg); color: var(--pass-fg); border: 1px solid var(--pass-bd); }
+  .verdict-failed, .verdict-regressed { background: var(--fail-bg); color: var(--fail-fg); border: 1px solid var(--fail-bd); }
+  .verdict-needs_review, .verdict-mixed { background: var(--warn-bg); color: var(--warn-fg); border: 1px solid var(--warn-bd); }
+  .verdict-error, .verdict-unchanged { background: var(--skip-bg); color: var(--skip-fg); border: 1px solid var(--skip-bd); }
+  .sub-meta { font-size: 0.77rem; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+  /* Architectural 1px grid-divided telemetry bar */
+  .metrics-strip {
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1px; background: var(--border); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  }
+  .metric-item { background: var(--surface); padding: 13px 16px; min-width: 0; }
+  .metric-lbl {
+    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--text-dim); font-weight: 650;
+  }
+  .metric-val {
+    font-size: 1.24rem; font-weight: 750; margin-top: 3px;
+    font-variant-numeric: tabular-nums; line-height: 1.2;
+  }
+  .metric-sub { font-size: 0.75rem; color: var(--text-sec); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .dist-block { padding: 12px 24px 16px; background: var(--surface-head); }
+  .dist-bar {
+    display: flex; height: 7px; border-radius: 1px; overflow: hidden;
+    background: var(--surface-elev); gap: 2px;
+  }
+  .dist-seg-pass { background: var(--pass-bar); }
+  .dist-seg-warn { background: var(--warn-bar); }
+  .dist-seg-fail { background: var(--fail-bar); }
+  .dist-seg-skip { background: var(--skip-bar); }
+  .dist-legend {
+    display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px;
+    font-size: 0.78rem; color: var(--text-sec); font-variant-numeric: tabular-nums;
+  }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 1px; margin-inline-end: 6px; vertical-align: middle; }
+  .mini-bar {
+    display: flex; width: 108px; height: 6px; border-radius: 1px;
+    overflow: hidden; background: var(--surface-elev); gap: 1px;
+  }
+  .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; }
+  table {
+    width: 100%; border-collapse: separate; border-spacing: 0;
+    font-size: 0.84rem; font-variant-numeric: tabular-nums;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 2px;
+  }
+  th, td { text-align: start; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  th {
+    background: var(--surface-head); color: var(--text-dim);
+    font-weight: 650; font-size: 0.72rem; text-transform: uppercase;
+    letter-spacing: 0.06em; white-space: nowrap;
+  }
+  .num { text-align: end; white-space: nowrap; }
+  .code-col { white-space: nowrap; width: 1%; }
+  .code-col code { white-space: nowrap; overflow-wrap: normal; }
+  .sec-col { white-space: nowrap; width: 1%; }
+  .status-col { white-space: nowrap; width: 1%; }
+  .chk-col { min-width: 195px; max-width: 265px; }
+  .detail-col { min-width: 260px; }
+  .ev-col { width: 1%; min-width: 185px; max-width: 260px; }
+  @media (hover: hover) {
+    tbody tr:hover td { background: rgba(255, 255, 255, 0.02); }
+  }
+  tbody tr:target td { background: rgba(255, 213, 74, 0.08); }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.84em; color: var(--code-fg);
+    background: var(--code-bg); border: 1px solid var(--border);
+    padding: 1px 5px; border-radius: 2px; overflow-wrap: anywhere;
+  }
+  .st-ico { flex-shrink: 0; vertical-align: -1px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 2px 7px; border-radius: 2px;
+    font-size: 0.71rem; font-weight: 700; white-space: nowrap;
+    border: 1px solid transparent; letter-spacing: 0.04em;
+  }
+  .badge-pass { background: var(--pass-bg); color: var(--pass-fg); border-color: var(--pass-bd); }
+  .badge-fail, .badge-error { background: var(--fail-bg); color: var(--fail-fg); border-color: var(--fail-bd); }
+  .badge-warn { background: var(--warn-bg); color: var(--warn-fg); border-color: var(--warn-bd); }
+  .badge-skip, .badge-disabled { background: var(--skip-bg); color: var(--skip-fg); border-color: var(--skip-bd); }
+  .tag {
+    display: inline-block; font-size: 0.72rem;
+    background: var(--surface-elev); color: var(--text-sec);
+    border: 1px solid var(--border); padding: 1px 6px; border-radius: 2px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.03em;
+  }
+  /* Clean multi-line step-aware detail rendering (zero cramped semicolon walls!) */
+  .detail-list { display: flex; flex-direction: column; gap: 4px; }
+  .detail-line { line-height: 1.42; color: var(--text-sec); overflow-wrap: anywhere; }
+  .step-tag {
+    display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.72rem; font-weight: 650; color: var(--text);
+    background: var(--surface-elev); border: 1px solid var(--border-strong);
+    padding: 0 5px; border-radius: 2px; margin-inline-end: 6px;
+  }
+  /* Compact square evidence chips (2-up friendly, understated until hovered) */
+  .ev-links { display: flex; flex-wrap: wrap; gap: 4px; }
+  .ev-chip {
+    display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.71rem; color: var(--text-sec); border-bottom: none;
+    background: var(--surface-elev); border: 1px solid var(--border);
+    padding: 2px 6px; border-radius: 2px; white-space: nowrap;
+    transition: color 120ms ease-out, border-color 120ms ease-out, background-color 120ms ease-out;
+  }
+  @media (hover: hover) {
+    .ev-chip:hover { color: var(--accent); border-color: var(--accent-bd); background: var(--accent-dim); }
+  }
+  .sec-counts { display: inline-flex; flex-wrap: wrap; gap: 5px; font-size: 0.72rem; font-weight: 650; }
+  .muted { color: var(--text-sec); text-wrap: pretty; max-width: 72ch; }
+  /* Stream thumbnails gallery with 1px pure white/10% inset outline */
+  .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .thumb {
+    margin: 0; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 2px; padding: 10px; text-align: start;
+    transition: border-color 120ms ease-out;
+  }
+  .thumb:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .thumb img {
+    width: 100%; max-height: 150px; object-fit: contain;
+    background: #090a0d; border-radius: 1px; display: block; margin: 0 auto 8px;
+    outline: 1px solid rgba(255, 255, 255, 0.10); outline-offset: -1px;
+  }
+  .thumb figcaption { font-size: 0.76rem; color: var(--text-sec); overflow-wrap: anywhere; line-height: 1.4; }
+  .thumb-id { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.72rem; color: var(--accent); font-weight: 650; }
+  /* Score pills & legend */
+  .score-col { text-align: center; white-space: nowrap; width: 1%; }
+  .score-pill {
+    display: inline-block; min-width: 38px; padding: 2px 7px; border-radius: 2px;
+    font-weight: 700; font-size: 0.77rem; text-align: center; font-variant-numeric: tabular-nums;
+  }
+  .score-legend {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    margin: 0 0 12px; font-size: 0.8rem; color: var(--text-sec);
+  }
+  .score-bar {
+    width: 156px; height: 7px; border-radius: 1px;
+    background: linear-gradient(90deg, hsl(132,68%,32%) 0%, hsl(87,72%,33%) 25%, hsl(42,78%,36%) 50%, hsl(21,76%,36%) 75%, hsl(0,74%,38%) 100%);
+    border: 1px solid var(--border);
+  }
+  /* Pure-CSS hover/focus rule popups (zero JS, NEVER wraps info badge onto an orphan line!) */
+  .chk-cell { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .chk-title { font-weight: 550; color: var(--text); line-height: 1.38; }
+  .info-wrap { position: relative; display: inline-flex; align-items: center; flex-shrink: 0; margin-top: 1px; cursor: help; }
+  .info-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 17px; height: 17px; border-radius: 2px;
+    background: var(--surface-elev); border: 1px solid var(--border-strong); color: var(--text-sec);
+    font-size: 0.72rem; font-weight: 700; font-style: italic; font-family: Georgia, serif; line-height: 1;
+    transition: border-color 120ms ease-out, color 120ms ease-out, background-color 120ms ease-out;
+  }
+  .info-wrap:hover .info-icon, .info-wrap:focus .info-icon {
+    border-color: var(--accent); color: var(--accent); background: var(--accent-dim);
+  }
+  .tip-card {
+    display: none; position: absolute; left: 0; top: calc(100% + 8px);
+    width: 380px; max-width: min(380px, 84vw); z-index: 60;
+    background: var(--surface-head); color: var(--text); border: 1px solid var(--border-strong);
+    border-radius: 2px; padding: 12px 14px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.72);
+    font-size: 0.8rem; font-weight: 400; line-height: 1.45; text-align: start; white-space: normal;
+  }
+  .tip-card-right { left: 50%; transform: translateX(-50%); width: 276px; }
+  .info-wrap:hover .tip-card, .info-wrap:focus .tip-card, .info-wrap:focus-within .tip-card { display: block; }
+  .tip-head { font-weight: 700; font-size: 0.83rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-bottom: 8px; }
+  .tip-sec { margin-top: 7px; }
+  .tip-lbl { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); font-weight: 650; margin-bottom: 2px; }
+  .tip-units { margin: 3px 0 0; padding-inline-start: 16px; }
+  .tip-units li { margin: 2px 0; }
+  details.panel {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 2px; padding: 12px 16px; margin-top: 10px;
+    max-width: 100%; overflow: hidden;
+  }
+  details.panel > summary { cursor: pointer; font-weight: 650; color: var(--text); }
+  @media (hover: hover) {
+    details.panel > summary:hover { color: var(--accent); }
+  }
+  pre.ai-code {
+    margin: 10px 0 0; padding: 12px 14px; border-radius: 2px;
+    background: var(--surface-head); border: 1px solid var(--border);
+    color: var(--code-fg); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.77rem; line-height: 1.48; overflow-x: auto; max-height: 420px;
+    white-space: pre;
+  }
+  .delta-pos { color: var(--pass-fg); font-weight: 700; }
+  .delta-neg { color: var(--fail-fg); font-weight: 700; }
+  .delta-neu { color: var(--text-sec); }
+  @media (max-width: 960px) {
+    .metrics-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 680px) {
+    .container { padding: 14px 12px 0; max-width: 100%; }
+    .summary-top { padding: 14px; }
+    .dist-block { padding: 10px 14px 12px; }
+    .metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .metric-item { padding: 10px 12px; }
+    .title-block { flex: 1 1 100%; min-width: 0; }
+    .title-block .brand-logo { width: 38px; height: 38px; }
+    h1 { font-size: 1.42rem; }
+    .verdict-box { align-items: flex-start; }
+    .topbar-inner { padding: 8px 12px; gap: 8px; }
+    .nav-links a { font-size: 0.76rem; padding: 4px 7px; }
+    th, td { padding: 7px 8px; font-size: 0.8rem; }
+  }
+  @media print {
+    :root {
+      --bg: #ffffff; --surface: #ffffff; --surface-elev: #f8fafc; --surface-head: #f1f5f9;
+      --border: #cbd5e1; --border-strong: #94a3b8; --text: #0f172a; --text-sec: #334155;
+      --text-dim: #475569; --code-fg: #1e293b; --code-bg: #f1f5f9; --accent: #714b00;
+      --accent-dim: #fef9c3; --accent-bd: #ca8a04;
+      --pass-fg: #065f46; --pass-bg: #ecfdf5; --pass-bd: #6ee7b7;
+      --fail-fg: #991b1b; --fail-bg: #fef2f2; --fail-bd: #fca5a5;
+      --warn-fg: #854d0e; --warn-bg: #fefce8; --warn-bd: #fde047;
+      --skip-fg: #334155; --skip-bg: #f1f5f9; --skip-bd: #cbd5e1;
+    }
+    .topbar, .skip-link { display: none; }
+    body { padding: 0; }
+    .container { max-width: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to comparison content</a>
+<nav class="topbar" aria-label="Comparison navigation">
+  <div class="topbar-inner">
+    <a class="nav-brand" href="#overview"><svg class='brand-logo' width='40' height='40' viewBox='0 0 64 64' fill='none' xmlns='http://www.w3.org/2000/svg' aria-hidden='true'><rect x='1' y='1' width='62' height='62' rx='4' fill='#14151B' stroke='#2B303E' stroke-width='1.5'/><path d='M8 17.5V8H17.5M46.5 8H56V17.5M56 46.5V56H46.5M17.5 56H8V46.5' stroke='#FFD54A' stroke-width='2.3' stroke-linecap='square'/><path d='M32 6.5V13.5M32 50.5V57.5M6.5 32H13.5M50.5 32H57.5' stroke='#FFD54A' stroke-width='1.8' stroke-linecap='butt'/><circle cx='32' cy='32' r='20' fill='#0F1016' stroke='#2D3242' stroke-width='1.2'/><path d='M36.6 13.7A18.9 18.9 0 0 1 50.3 27.4M50.3 36.6A18.9 18.9 0 0 1 36.6 50.3M27.4 50.3A18.9 18.9 0 0 1 13.7 36.6M13.7 27.4A18.9 18.9 0 0 1 27.4 13.7' stroke='#FFD54A' stroke-width='1.8' fill='none'/><g transform='translate(5.6 5.6) scale(0.943)'><path fill='#FFD54A' d='M16.96 27.12C16.96 21.0228 21.9028 16.08 28 16.08C34.0972 16.08 39.04 21.0228 39.04 27.12L39.04 37.32C39.04 38.8443 37.8043 40.08 36.28 40.08C34.7557 40.08 33.52 38.8443 33.52 37.32C33.52 38.8443 32.2843 40.08 30.76 40.08C29.2357 40.08 28 38.8443 28 37.32C28 38.8443 26.7643 40.08 25.24 40.08C23.7157 40.08 22.48 38.8443 22.48 37.32C22.48 38.8443 21.2443 40.08 19.72 40.08C18.1957 40.08 16.96 38.8443 16.96 37.32Z'/><circle cx='24.25' cy='26.55' r='1.75' fill='#14151B'/><circle cx='31.75' cy='26.55' r='1.75' fill='#14151B'/><circle cx='23.62' cy='25.92' r='0.52' fill='#FFF8D0'/><circle cx='31.12' cy='25.92' r='0.52' fill='#FFF8D0'/></g></svg><span>SpecterScope Diff</span><span class="schema-pill">diff v2.0.0</span></a>
+    <div class="nav-links">
+      <a href="#overview">Summary</a>
+      <a href="#section-deltas">Sections</a>
+      <a href="#regressions">Regressions (0)</a>
+      <a href="#improvements">Improvements (0)</a>
+      <a href="#coverage-drops">Coverage Drops (0)</a>
+      <a href="#all-changes">All Changes (0)</a>
+      <a href="#ai-digest">AI Digest</a>
+    </div>
+  </div>
+</nav>
+<main id="main-content" class="container">
+  <header id="overview" class="summary-band">
+    <div class="summary-top">
+      <div class="title-block">
+        <svg class='brand-logo' width='40' height='40' viewBox='0 0 64 64' fill='none' xmlns='http://www.w3.org/2000/svg' aria-hidden='true'><rect x='1' y='1' width='62' height='62' rx='4' fill='#14151B' stroke='#2B303E' stroke-width='1.5'/><path d='M8 17.5V8H17.5M46.5 8H56V17.5M56 46.5V56H46.5M17.5 56H8V46.5' stroke='#FFD54A' stroke-width='2.3' stroke-linecap='square'/><path d='M32 6.5V13.5M32 50.5V57.5M6.5 32H13.5M50.5 32H57.5' stroke='#FFD54A' stroke-width='1.8' stroke-linecap='butt'/><circle cx='32' cy='32' r='20' fill='#0F1016' stroke='#2D3242' stroke-width='1.2'/><path d='M36.6 13.7A18.9 18.9 0 0 1 50.3 27.4M50.3 36.6A18.9 18.9 0 0 1 36.6 50.3M27.4 50.3A18.9 18.9 0 0 1 13.7 36.6M13.7 27.4A18.9 18.9 0 0 1 27.4 13.7' stroke='#FFD54A' stroke-width='1.8' fill='none'/><g transform='translate(5.6 5.6) scale(0.943)'><path fill='#FFD54A' d='M16.96 27.12C16.96 21.0228 21.9028 16.08 28 16.08C34.0972 16.08 39.04 21.0228 39.04 27.12L39.04 37.32C39.04 38.8443 37.8043 40.08 36.28 40.08C34.7557 40.08 33.52 38.8443 33.52 37.32C33.52 38.8443 32.2843 40.08 30.76 40.08C29.2357 40.08 28 38.8443 28 37.32C28 38.8443 26.7643 40.08 25.24 40.08C23.7157 40.08 22.48 38.8443 22.48 37.32C22.48 38.8443 21.2443 40.08 19.72 40.08C18.1957 40.08 16.96 38.8443 16.96 37.32Z'/><circle cx='24.25' cy='26.55' r='1.75' fill='#14151B'/><circle cx='31.75' cy='26.55' r='1.75' fill='#14151B'/><circle cx='23.62' cy='25.92' r='0.52' fill='#FFF8D0'/><circle cx='31.12' cy='25.92' r='0.52' fill='#FFF8D0'/></g></svg>
+        <div>
+          <h1>SpecterScope &middot; Before / After Comparison</h1>
+          <div class="meta-line">
+            <span>sample_capture <code>sample-session-0001</code> &rarr; sample_capture <code>sample-session-0001</code></span>
+          </div>
+        </div>
+      </div>
+      <div class="verdict-box">
+        <div class="verdict verdict-unchanged">UNCHANGED</div>
+        <div class="sub-meta">Risk 100 &rarr; 100 (<span class='delta-neu'>+0</span>)</div>
+      </div>
+    </div>
+
+    <div class="metrics-strip">
+      <div class="metric-item"><div class="metric-lbl">Verdict Shift</div><div class="metric-val">FAILED &rarr; FAILED</div></div>
+      <div class="metric-item"><div class="metric-lbl">Risk Delta</div><div class="metric-val"><span class='delta-neu'>+0</span></div><div class="metric-sub">100 &rarr; 100</div></div>
+      <div class="metric-item"><div class="metric-lbl">Regressions</div><div class="metric-val" style="color:var(--fail-fg)">0</div></div>
+      <div class="metric-item"><div class="metric-lbl">Improvements</div><div class="metric-val" style="color:var(--pass-fg)">0</div></div>
+      <div class="metric-item"><div class="metric-lbl">Coverage Drops</div><div class="metric-val" style="color:var(--warn-fg)">0</div></div>
+      <div class="metric-item"><div class="metric-lbl">Failed Delta</div><div class="metric-val"><span class='delta-neu'>+0</span></div></div>
+    </div>
+  </header>
+
+  <section id="section-deltas">
+    <h2>Per-Section Deltas</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Section</th><th>sample_capture</th><th>sample_capture</th><th>Before Counts</th><th>After Counts</th><th class="num">Pass Delta</th><th class="num">Fail Delta</th></tr></thead>
+      <tbody><tr><td><strong>APP</strong> &middot; App &amp; Environment</td><td class='status-col'><span class='badge badge-fail'><svg class='st-ico' width='11' height='11' viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M4.2 4.2L11.8 11.8M11.8 4.2L4.2 11.8' stroke='currentColor' stroke-width='2.2' stroke-linecap='square'/></svg><span>FAIL</span></span></td><td class='status-col'><span class='badge badge-fail'><svg class='st-ico' width='11' height='11' viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M4.2 4.2L11.8 11.8M11.8 4.2L4.2 11.8' stroke='currentColor' stroke-width='2.2' stroke-linecap='square'/></svg><span>FAIL</span></span></td><td>12P / 0W / 1F / 14S</td><td>12P / 0W / 1F / 14S</td><td class='num'><span class='delta-neu'>+0</span></td><td class='num'><span class='delta-neu'>+0</span></td></tr><tr><td><strong>CAM</strong> &middot; Camera &amp; Streams</td><td class='status-col'><span class='badge badge-fail'><svg class='st-ico' width='11' height='11' viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M4.2 4.2L11.8 11.8M11.8 4.2L4.2 11.8' stroke='currentColor' stroke-width='2.2' stroke-linecap='square'/></svg><span>FAIL</span></span></td><td class='status-col'><span class='badge badge-fail'><svg class='st-ico' width='11' height='11' viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M4.2 4.2L11.8 11.8M11.8 4.2L4.2 11.8' stroke='currentColor' stroke-width='2.2' stroke-linecap='square'/></svg><span>FAIL</span></span></td><td>30P / 0W / 8F / 11S</td><td>30P / 0W / 8F / 11S</td><td class='num'><span class='delta-neu'>+0</span></td><td class='num'><span class='delta-neu'>+0</span></td></tr><tr><td><strong>DOC</strong> &middot; Document Capture</td><td class='status-col'><span class='badge badge-pass'><svg class='st-ico' width='11' height='11' viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M3.2 8.4L6.5 11.7L12.8 4.8' stroke='currentColor' stroke-width='2.2' stroke-linecap='square'/></svg><span>PASS</span></span></td><td class='status-col'><span class='badge badge-pass'><svg class='st-ico' width='11' height='11' viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M3.2 8.4L6.5 11.7L12.8 4.8' stroke='currentColor' stroke-width='2.2' stroke-linecap='square'/></svg><span>PASS</span></span></td><td>18P / 0W / 0F / 13S</td><td>18P / 0W / 0F / 13S</td><td class='num'><span class='delta-neu'>+0</span></td><td class='num'><span class='delta-neu'>+0</span></td></tr><tr><td><strong>FACE</strong> &middot; Face &amp; Motion</td><td class='status-col'><span class='badge badge-fail'><svg class='st-ico' width='11' height='11' viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M4.2 4.2L11.8 11.8M11.8 4.2L4.2 11.8' stroke='currentColor' stroke-width='2.2' stroke-linecap='square'/></svg><span>FAIL</span></span></td><td class='status-col'><span class='badge badge-fail'><svg class='st-ico' width='11' height='11' viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M4.2 4.2L11.8 11.8M11.8 4.2L4.2 11.8' stroke='currentColor' stroke-width='2.2' stroke-linecap='square'/></svg><span>FAIL</span></span></td><td>17P / 0W / 4F / 21S</td><td>17P / 0W / 4F / 21S</td><td class='num'><span class='delta-neu'>+0</span></td><td class='num'><span class='delta-neu'>+0</span></td></tr><tr><td><strong>INFO</strong> &middot; Informational</td><td class='status-col'><span class='badge badge-pass'><svg class='st-ico' width='11' height='11' viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M3.2 8.4L6.5 11.7L12.8 4.8' stroke='currentColor' stroke-width='2.2' stroke-linecap='square'/></svg><span>PASS</span></span></td><td class='status-col'><span class='badge badge-pass'><svg class='st-ico' width='11' height='11' viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M3.2 8.4L6.5 11.7L12.8 4.8' stroke='currentColor' stroke-width='2.2' stroke-linecap='square'/></svg><span>PASS</span></span></td><td>1P / 0W / 0F / 2S</td><td>1P / 0W / 0F / 2S</td><td class='num'><span class='delta-neu'>+0</span></td><td class='num'><span class='delta-neu'>+0</span></td></tr><tr><td><strong>NFC</strong> &middot; NFC Chip</td><td class='status-col'><span class='badge badge-skip'><svg class='st-ico' width='11' height='11' viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M3.5 8H12.5' stroke='currentColor' stroke-width='2.2' stroke-linecap='square'/></svg><span>SKIP</span></span></td><td class='status-col'><span class='badge badge-skip'><svg class='st-ico' width='11' height='11' viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M3.5 8H12.5' stroke='currentColor' stroke-width='2.2' stroke-linecap='square'/></svg><span>SKIP</span></span></td><td>0P / 0W / 0F / 5S</td><td>0P / 0W / 0F / 5S</td><td class='num'><span class='delta-neu'>+0</span></td><td class='num'><span class='delta-neu'>+0</span></td></tr></tbody>
+    </table></div>
+  </section>
+
+  <section id="regressions">
+    <h2>Regressions (0)</h2>
+    <p class='muted'>No regressions detected between baseline and candidate.</p>
+  </section>
+
+  <section id="improvements">
+    <h2>Improvements (0)</h2>
+    <p class='muted'>No new check improvements in this comparison.</p>
+  </section>
+
+  <section id="coverage-drops">
+    <h2>Coverage Drops (0)</h2>
+    <p class='muted'>No evaluated checks lost signal coverage.</p>
+  </section>
+
+  <section id='telemetry-diff'><h2>Telemetry Deltas</h2><div class='table-wrap'><table><thead><tr><th>Metric</th><th class='num'>Before</th><th class='num'>After</th><th class='num'>Delta</th></tr></thead><tbody><tr><td class='code-col'><code>median_analysis_fps</code></td><td class='num'>21.09</td><td class='num'>21.09</td><td class='num'><span class='delta-neu'>+0.00</span></td></tr><tr><td class='code-col'><code>drop_rate_pct</code></td><td class='num'>0.0</td><td class='num'>0.0</td><td class='num'><span class='delta-neu'>+0.00</span></td></tr><tr><td class='code-col'><code>median_sharpness_p75</code></td><td class='num'>55.0</td><td class='num'>55.0</td><td class='num'><span class='delta-neu'>+0.00</span></td></tr><tr><td class='code-col'><code>median_luma_mean</code></td><td class='num'>110.36</td><td class='num'>110.36</td><td class='num'><span class='delta-neu'>+0.00</span></td></tr><tr><td class='code-col'><code>total_frames</code></td><td class='num'>1371</td><td class='num'>1371</td><td class='num'><span class='delta-neu'>+0</span></td></tr><tr><td class='code-col'><code>total_drops</code></td><td class='num'>0</td><td class='num'>0</td><td class='num'><span class='delta-neu'>+0</span></td></tr><tr><td class='code-col'><code>imu_total_samples</code></td><td class='num'>15</td><td class='num'>15</td><td class='num'><span class='delta-neu'>+0</span></td></tr></tbody></table></div></section>
+
+  <section id="all-changes">
+    <h2>All Status Changes (0)</h2>
+    <p class='muted'>Identical check outcomes across both sessions.</p>
+  </section>
+
+  <section id="ai-digest">
+    <h2>AI Comparison Digest</h2>
+    <details class="panel">
+      <summary>Structured JSON Diff Digest</summary>
+      <pre class="ai-code">{
+  &quot;assessment&quot;: &quot;UNCHANGED&quot;,
+  &quot;counts_delta&quot;: {
+    &quot;evaluated&quot;: 0,
+    &quot;failed&quot;: 0,
+    &quot;no_data&quot;: 0,
+    &quot;passed&quot;: 0,
+    &quot;warned&quot;: 0
+  },
+  &quot;coverage_drop_codes&quot;: [],
+  &quot;harness&quot;: &quot;SpecterScope&quot;,
+  &quot;improvement_codes&quot;: [],
+  &quot;regression_codes&quot;: [],
+  &quot;report_type&quot;: &quot;comparison_digest&quot;,
+  &quot;risk_delta&quot;: 0,
+  &quot;schema_version&quot;: &quot;2.0.0&quot;,
+  &quot;telemetry_deltas&quot;: {
+    &quot;drop_rate_pct&quot;: {
+      &quot;after&quot;: 0.0,
+      &quot;before&quot;: 0.0,
+      &quot;delta&quot;: 0.0
+    },
+    &quot;imu_total_samples&quot;: {
+      &quot;after&quot;: 15,
+      &quot;before&quot;: 15,
+      &quot;delta&quot;: 0
+    },
+    &quot;median_analysis_fps&quot;: {
+      &quot;after&quot;: 21.09,
+      &quot;before&quot;: 21.09,
+      &quot;delta&quot;: 0.0
+    },
+    &quot;median_luma_mean&quot;: {
+      &quot;after&quot;: 110.36,
+      &quot;before&quot;: 110.36,
+      &quot;delta&quot;: 0.0
+    },
+    &quot;median_sharpness_p75&quot;: {
+      &quot;after&quot;: 55.0,
+      &quot;before&quot;: 55.0,
+      &quot;delta&quot;: 0.0
+    },
+    &quot;total_drops&quot;: {
+      &quot;after&quot;: 0,
+      &quot;before&quot;: 0,
+      &quot;delta&quot;: 0
+    },
+    &quot;total_frames&quot;: {
+      &quot;after&quot;: 1371,
+      &quot;before&quot;: 1371,
+      &quot;delta&quot;: 0
+    }
+  },
+  &quot;verdict_shift&quot;: &quot;FAILED -&gt; FAILED&quot;
+}</pre>
+    </details>
+  </section>
+</main>
+</body>
+</html>
