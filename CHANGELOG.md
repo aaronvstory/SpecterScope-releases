@@ -2,6 +2,12 @@
 
 All notable public releases and contract changes for SpecterScope are documented here.
 
+## v1.1.0
+
+- Unsigned iOS IPA: `SpecterScope-1.1.0-unsigned.ipa` (SHA-256 `9c6c4f5ad4d09a119fea0cd3284814e64b975f3a3592ff2df512ed1011550141`).
+- RootHide Sileo package: `com.specterscope.harness_1.1.0_iphoneos-arm64e.deb` (SHA-256 `61caecd51897d7b458ab8cede8dea5f401df8c3396b7dcc799342d69d5f3e457`, included in GitHub Release and Sileo feed).
+- Verified package identity `com.specterscope.harness`, architecture `iphoneos-arm64e`, Mach-O slices `arm64`, signing expectation `unsigned`.
+
 ## v1.0.0
 
 - Unsigned iOS IPA: `SpecterScope-1.0.0-unsigned.ipa` (SHA-256 `0ca27a610cd87c165a292f0c1ff0b99ebf1879f8b8131f6376d33cad8176ef2c`).

@@ -1,0 +1,2 @@
+9c6c4f5ad4d09a119fea0cd3284814e64b975f3a3592ff2df512ed1011550141  SpecterScope-1.1.0-unsigned.ipa
+61caecd51897d7b458ab8cede8dea5f401df8c3396b7dcc799342d69d5f3e457  com.specterscope.harness_1.1.0_iphoneos-arm64e.deb

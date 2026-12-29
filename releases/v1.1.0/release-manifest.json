@@ -1,0 +1,53 @@
+{
+  "artifacts": {
+    "deb": {
+      "app_bundle": "SpecterScope.app",
+      "arch": "iphoneos-arm64e",
+      "arches": [
+        "arm64"
+      ],
+      "filename": "com.specterscope.harness_1.1.0_iphoneos-arm64e.deb",
+      "included_in_github_release": true,
+      "macho_signing_state": "adhoc",
+      "md5": "721eaa1dbb1024aad1e98d1947a855f6",
+      "package": "com.specterscope.harness",
+      "sha256": "61caecd51897d7b458ab8cede8dea5f401df8c3396b7dcc799342d69d5f3e457",
+      "signing_mode": "adhoc",
+      "size": 934236
+    },
+    "ipa": {
+      "app_bundle": "SpecterScope.app",
+      "arches": [
+        "arm64"
+      ],
+      "bundle_id": "com.specterscope.harness",
+      "filename": "SpecterScope-1.1.0-unsigned.ipa",
+      "macho_signing_state": "unsigned",
+      "sha256": "9c6c4f5ad4d09a119fea0cd3284814e64b975f3a3592ff2df512ed1011550141",
+      "signing_mode": "unsigned",
+      "size": 930868
+    }
+  },
+  "github_repo": "aaronvstory/SpecterScope-releases",
+  "product": "SpecterScope",
+  "publish_commands": {
+    "github_release": "gh release create v1.1.0 --repo aaronvstory/SpecterScope-releases --title \"SpecterScope v1.1.0\" --notes-file RELEASE_NOTES.md SpecterScope-1.1.0-unsigned.ipa com.specterscope.harness_1.1.0_iphoneos-arm64e.deb SHA256SUMS.txt",
+    "sileo_check": "sh dist/repo/update_repo.sh --check",
+    "sileo_deploy": "vercel --prod --yes"
+  },
+  "release_files": [
+    "SpecterScope-1.1.0-unsigned.ipa",
+    "com.specterscope.harness_1.1.0_iphoneos-arm64e.deb",
+    "SHA256SUMS.txt"
+  ],
+  "schema_version": "1.0.0",
+  "sileo_assets": {
+    "depiction_path": "depictions/com.specterscope.harness.json",
+    "depiction_sha256": "669b57045d98e01c15707e4a9c09352b33925b0e6b29566ac469766201aa3fbf",
+    "icon_path": "icons/com.specterscope.harness.png",
+    "icon_sha256": "296090bfac7df3808dccfeaeafe3ed5dc9e1022bbf2fbdce0cf5bb69bea0b288"
+  },
+  "sileo_repo_url": "https://spectercam-repo.vercel.app",
+  "tag": "v1.1.0",
+  "version": "1.1.0"
+}
